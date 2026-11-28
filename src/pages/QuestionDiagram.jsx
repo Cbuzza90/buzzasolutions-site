@@ -1,5 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { Expand, X, ZoomIn, Minimize2 } from "lucide-react";
+import { Expand, X, ZoomIn, ZoomOut, Minimize2 } from "lucide-react";
+
+const zoomLevels = [1, 1.5, 2, 3, 4];
 
 function CroppedImage({ diagram }) {
   const { crop } = diagram;
@@ -19,18 +21,16 @@ export default function QuestionDiagram({ diagram }) {
   const scrollRef = useRef(null);
   const titleId = useId();
   const [expanded, setExpanded] = useState(false);
-  const [zoomed, setZoomed] = useState(false);
+  const [zoomLevel, setZoomLevel] = useState(0);
   const { crop } = diagram;
-  const aspect = (diagram.lineBand ? crop.width * 4 : crop.width) / crop.height;
-  // Keep small symbols readable without expanding a narrow source strip to
-  // hundreds of pixels across and several thousand pixels down.
-  const enlargedWidth = (diagram.lineBand ? crop.width * 4 : crop.width) * Math.min(3, Math.max(1, 600 / crop.height));
-  // Start with the complete image visible. Explicit zoom keeps labels readable
-  // without opening a phone dialog on an unexplained fragment of the diagram.
-  const enlargedStyle = { maxWidth: zoomed ? "none" : "100%" };
-  useEffect(() => {
-    if (expanded) scrollRef.current?.scrollTo({ left: 0, top: 0 });
-  }, [expanded, zoomed]);
+  const nativeWidth = diagram.lineBand ? crop.width * 4 : crop.width;
+  const zoom = zoomLevels[zoomLevel];
+
+  function fitImage() {
+    setZoomLevel(0);
+    scrollRef.current?.scrollTo(0, 0);
+  }
+
   useEffect(() => {
     if (!expanded) return;
     const dialog = dialogRef.current;
@@ -39,13 +39,20 @@ export default function QuestionDiagram({ diagram }) {
     dialog.showModal();
     return () => { dialog.close(); document.body.style.overflow = previous; };
   }, [expanded]);
-  return <figure className="study-question-diagram" style={{ "--diagram-aspect": aspect, "--diagram-enlarged-width": `${enlargedWidth}px` }}>
-    <button type="button" className="study-diagram-open" aria-label="Enlarge question diagram" aria-haspopup="dialog" aria-expanded={expanded} onClick={() => { setZoomed(false); setExpanded(true); }}><DiagramImage diagram={diagram} /><span><Expand size={15} /> Tap to enlarge</span></button>
+  return <figure className="study-question-diagram" style={{ "--diagram-aspect": nativeWidth / crop.height, "--diagram-native-width": `${nativeWidth}px` }}>
+    <button type="button" className="study-diagram-open" aria-label="Enlarge question diagram" aria-haspopup="dialog" aria-expanded={expanded} onClick={() => { fitImage(); setExpanded(true); }}><DiagramImage diagram={diagram} /><span><Expand size={15} /> Tap to enlarge</span></button>
     <dialog ref={dialogRef} className="study-diagram-dialog" aria-labelledby={titleId} onClose={() => setExpanded(false)}>
       <h2 id={titleId}>{diagram.lineBand ? "Aircraft line marking" : "Question diagram"}</h2>
-      <p>{zoomed ? "Scroll sideways or vertically to read the details. Fit image shows the whole picture again." : diagram.lineBand ? "Use the colour band and geometric pattern together." : "The whole image is shown. Zoom in to read small labels."}</p>
-      <div className="study-diagram-toolbar"><button type="button" className="study-primary" aria-pressed={zoomed} onClick={() => setZoomed(value => !value)}>{zoomed ? <Minimize2 size={17} /> : <ZoomIn size={17} />}{zoomed ? "Fit image" : "Zoom in"}</button></div>
-      <div ref={scrollRef} className="study-diagram-scroll"><div className="study-diagram-enlarged" style={enlargedStyle}><DiagramImage diagram={diagram} /></div></div>
+      <p>{diagram.lineBand ? "Compare the colour and pattern. Zoom and scroll for details." : "Zoom in and scroll to read small labels."}</p>
+      <div className="study-diagram-toolbar">
+        <button type="button" className="study-primary" aria-label="Zoom out" title="Zoom out" disabled={zoomLevel === 0} onClick={() => setZoomLevel(zoomLevel - 1)}><ZoomOut size={18} aria-hidden="true" /></button>
+        <output aria-label="Diagram zoom">{zoom * 100}%</output>
+        <button type="button" className="study-primary" aria-label="Zoom in" title="Zoom in" disabled={zoomLevel === zoomLevels.length - 1} onClick={() => setZoomLevel(zoomLevel + 1)}><ZoomIn size={18} aria-hidden="true" /></button>
+        <button type="button" className="study-primary study-diagram-fit" onClick={fitImage}><Minimize2 size={16} aria-hidden="true" /> Fit image</button>
+      </div>
+      <div ref={scrollRef} className="study-diagram-scroll" role="region" aria-label="Diagram image" tabIndex={zoomLevel > 0 ? 0 : undefined}>
+        <div className="study-diagram-enlarged" style={{ "--diagram-zoom": zoom }}><DiagramImage diagram={diagram} /></div>
+      </div>
       <div className="study-diagram-footer"><button type="button" className="study-primary" onClick={() => dialogRef.current?.close()}><X size={18} /> Close diagram</button></div>
     </dialog>
   </figure>;
