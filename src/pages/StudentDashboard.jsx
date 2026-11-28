@@ -1,7 +1,9 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Clock3 } from "lucide-react";
 import { dashboardTests, loadDashboard } from "../data/studyDashboard.js";
+import { currentTestingMaterial, formatScheduledTestDate } from "../data/studySchedule.js";
 import { ModuleStudyNotesLink } from "./CourseStudyNotes";
+import { useStudyClock } from "./useStudyClock.js";
 import "./StudentDashboard.css";
 
 function activityText(value) {
@@ -9,9 +11,16 @@ function activityText(value) {
 }
 
 export function ModuleStudyOverview({ basePath }) {
+  const today = useStudyClock();
+  const [, , courseSlug, moduleSlug] = basePath.split("/");
+  const current = currentTestingMaterial(courseSlug, today);
   const resume = loadDashboard().find(item => item.unfinished && item.test.basePath === basePath);
   const hasRecall = dashboardTests.some(test => test.basePath === basePath && test.kind === "typed");
   return <div className="study-module-overview">
+    {current?.moduleSlug === moduleSlug && <div className="study-current-material">
+      <span className="study-current-material-badge">Current testing material</span>
+      <span>{formatScheduledTestDate(current)}</span>
+    </div>}
     <p className="study-module-guide"><strong>Study guide:</strong> {basePath === "/study/engines/module-2" ? "Start with Review Questions, then practise the broader Notes & Review test." : ["/study/electricity/module-1", "/study/electricity/module-2", "/study/aerodynamics/module-2", "/study/aerodynamics/module-3", "/study/systems/module-2", "/study/systems/module-3"].includes(basePath) ? "Start with Easy review, move to Medium multiple choice, then Hard one-word recall." : hasRecall ? "Start with multiple choice, then practise one-word recall." : "Review the notes, then practise with multiple choice."}</p>
     <ModuleStudyNotesLink basePath={basePath} />
     {resume && <Link className="study-module-continue" to={resume.test.path} aria-label={`Continue studying ${resume.test.title}`}>

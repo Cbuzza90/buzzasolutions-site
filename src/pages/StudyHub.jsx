@@ -3,6 +3,7 @@ import TechPubPractice, { TechPubTestList, TechPubWorksheetPractice, TechPubMedi
 import AtaStudySheet from "./AtaStudySheet";
 import SafetyModule2Practice, { SafetyModule2TestList } from "./SafetyModule2Practice";
 import { studyPracticeNavigation } from "./studyPracticeNavigation.js";
+import { useStudyClock } from "./useStudyClock.js";
 import { ElectricityWordPractice, SystemsWordPractice, SystemsAppliedWordPractice } from "./WordAnswerPractice";
 import { useEffect, useState } from "react";
 import { Link, NavLink, Navigate, Routes, Route, useLocation, useParams } from "react-router-dom";
@@ -26,7 +27,7 @@ import MathTest2Practice, { MathTest2List } from "./MathTest2Practice";
 import SystemsMixedPractice from "./SystemsMixedPractice";
 import SystemsPractice, { SystemsTestList } from "./SystemsPractice";
 import SystemsModule2Practice, { SystemsModule2TestList } from "./SystemsModule2Practice";
-import { isModuleCompleted, formatScheduledTestDate, nextCourseTest, sortCoursesByNextTest, studyGroup, upcomingTests } from "../data/studySchedule";
+import { currentTestingMaterial, isModuleCompleted, formatScheduledTestDate, nextCourseTest, sortCoursesByNextTest, studyGroup, upcomingTests } from "../data/studySchedule";
 
 import { RESET_PRACTICE_EVENT } from "./practiceProgress";
 
@@ -41,24 +42,6 @@ const courses = [
   { slug: "publications", title: "Technical Publications/Documents", code: "AMEM-10033", category: "Tools & math", icon: FileText, color: "violet", hasTests: true, description: "Find your way around the technical publications and documents used in class." },
 ];
 
-function useStudyClock() {
-  const [instant, setInstant] = useState(() => new Date());
-  useEffect(() => {
-    const refresh = () => setInstant(new Date());
-    let timer;
-    const tick = () => {
-      refresh();
-      timer = setTimeout(tick, 60_000 - Date.now() % 60_000);
-    };
-    // Class ends are minute-based. Align refreshes to the minute boundary.
-    timer = setTimeout(tick, 60_000 - Date.now() % 60_000);
-    window.addEventListener("focus", refresh);
-    document.addEventListener("visibilitychange", refresh);
-    return () => { clearTimeout(timer); window.removeEventListener("focus", refresh); document.removeEventListener("visibilitychange", refresh); };
-  }, []);
-  return [instant, () => setInstant(new Date())];
-}
-
 function CourseCard({ course, today, summaries }) {
   const nextTest = nextCourseTest(course.slug, upcomingTests, today);
   const countdown = nextTest ? nextTest.days === 0 ? nextTest.endDate ? "WINDOW OPEN" : "TODAY" : `${nextTest.days} day${nextTest.days === 1 ? "" : "s"}` : null;
@@ -68,7 +51,7 @@ function CourseCard({ course, today, summaries }) {
 }
 
 function CourseList() {
-  const [today] = useStudyClock();
+  const today = useStudyClock();
   const summaries = loadDashboard();
   const [category, setCategory] = useState("All courses");
   const filtered = sortCoursesByNextTest(courses.filter(course => category === "All courses" || category === course.category), upcomingTests, today);
@@ -119,10 +102,30 @@ const courseModules = {
 
 function CourseDetail() {
   const { slug } = useParams();
+  const today = useStudyClock();
   const course = courses.find(item => item.slug === slug);
-  const modules = [...(courseModules[slug] ?? [])].sort((a, b) => Number(isModuleCompleted(slug, a.slug)) - Number(isModuleCompleted(slug, b.slug)));
+  const current = currentTestingMaterial(slug, today);
+  const modules = (courseModules[slug] ?? []).map(module => ({
+    ...module,
+    current: module.slug === current?.moduleSlug,
+    completed: isModuleCompleted(slug, module.slug),
+  })).sort((a, b) => Number(b.current) - Number(a.current) || Number(a.completed) - Number(b.completed));
   if (!course) return <section className="study-empty"><h1>Course not found</h1><p>Choose one of your eight courses to get started.</p><Link className="study-primary" to="/">View courses</Link></section>;
-  return <section className="study-detail"><span className={`study-icon ${course.color}`}><course.icon size={30} /></span><p className="study-eyebrow">{course.code}</p><h1>{course.title}</h1><p className="study-detail-description">{course.description}</p>{modules.length ? modules.map(module => <Link key={module.slug} className="study-option-link" to={`/study/${slug}/${module.slug}`}><span><strong>{module.title}</strong><small>{module.description}</small>{isModuleCompleted(slug, module.slug) && <><small className="study-completed-badge">Completed</small><CompletedTestStatus courseSlug={slug} moduleSlug={module.slug} showCompletedLabel={false} /></>}</span><ChevronRight size={22} /></Link>) : <div className="study-detail-panel"><BookOpen size={32} strokeWidth={1.5} /><span className="study-soon">COMING NEXT</span><h2>Your practice starts here.</h2><p>We're preparing this course's study space. Topics and practice questions will appear here as they're added.</p><div className="study-planned"><span>Multiple choice</span><span>Typed answers</span><span>Practice & test modes</span></div></div>}</section>;
+  return <section className="study-detail">
+    <span className={`study-icon ${course.color}`}><course.icon size={30} /></span>
+    <p className="study-eyebrow">{course.code}</p>
+    <h1>{course.title}</h1>
+    <p className="study-detail-description">{course.description}</p>
+    {modules.length ? modules.map(module => <Link key={module.slug} className={`study-option-link${module.current ? " study-current-module" : ""}`} to={`/study/${slug}/${module.slug}`}>
+      <span>
+        {module.current && <span className="study-current-material-badge">Current testing material</span>}
+        <strong>{module.title}</strong>
+        <small>{module.description}</small>
+        {module.completed && <><small className="study-completed-badge">Completed</small><CompletedTestStatus courseSlug={slug} moduleSlug={module.slug} today={today} showCompletedLabel={false} /></>}
+      </span>
+      <ChevronRight size={22} />
+    </Link>) : <div className="study-detail-panel"><BookOpen size={32} strokeWidth={1.5} /><span className="study-soon">COMING NEXT</span><h2>Your practice starts here.</h2><p>We're preparing this course's study space. Topics and practice questions will appear here as they're added.</p><div className="study-planned"><span>Multiple choice</span><span>Typed answers</span><span>Practice & test modes</span></div></div>}
+  </section>;
 }
 
 

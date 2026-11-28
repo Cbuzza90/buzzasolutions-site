@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { formatScheduledTestDate, formatClassEndTime, formatClassSession, isModuleCompleted, nextCourseTest, sortCoursesByNextTest, testClassEndTime, testClassSessions, torontoDate, upcomingTests, visibleTests } from "./studySchedule.js";
+import { currentTestingMaterial, formatScheduledTestDate, formatClassEndTime, formatClassSession, isModuleCompleted, nextCourseTest, sortCoursesByNextTest, testClassEndTime, testClassSessions, torontoDate, upcomingTests, visibleTests } from "./studySchedule.js";
 
 const activeSchedule = upcomingTests.map(test => ({ ...test, completed: false }));
 
@@ -132,6 +132,27 @@ test("Technical Publications Module 2 test stays visible through November 6", ()
   assert.equal(scheduled.moduleSlug, "module-2");
   assert.equal(scheduled.days, 0);
   assert.equal(nextCourseTest("publications", upcomingTests, "2026-11-07").date, "2026-12-04");
+});
+
+test("current testing material follows the confirmed schedule and its Toronto expiry", () => {
+  const cases = [
+    ["engines", "module-3", "2026-11-30", "17:59"],
+    ["safety", "human-factors", "2026-12-02", "18:29"],
+    ["aerodynamics", "module-3", "2026-12-04", "21:29"],
+    ["systems", "module-3", "2026-12-04", "18:29"],
+    ["publications", "module-3", "2026-12-04", "16:29"],
+  ];
+  for (const [course, moduleSlug, date, endUtc] of cases) {
+    const end = new Date(`${date}T${endUtc}:00Z`);
+    const current = currentTestingMaterial(course, "2026-11-28");
+    assert.equal(current.moduleSlug, moduleSlug);
+    assert.equal(current.date, date);
+    assert.equal(currentTestingMaterial(course, new Date(end.getTime() - 1)).moduleSlug, moduleSlug);
+    assert.equal(currentTestingMaterial(course, end), null);
+  }
+  assert.equal(currentTestingMaterial("publications", "2026-11-05").moduleSlug, "module-2");
+  assert.equal(currentTestingMaterial("aerodynamics", "2026-11-05"), null);
+  assert.equal(currentTestingMaterial("engines", "2027-01-17"), null);
 });
 
 test("Safety human factors quiz has 17 questions and expires after October 21", () => {

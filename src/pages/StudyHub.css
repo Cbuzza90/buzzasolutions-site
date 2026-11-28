@@ -569,6 +569,11 @@
 .study-app[data-theme] a:is(.study-option-link,.study-course-card,.study-brand) :is(strong,h3,.study-card-arrow){color:var(--action-link)}
 .study-app[data-theme] a.study-option-link,
 .study-app[data-theme] a.study-course-card:not([data-test-urgency]){border-color:var(--action-blue)}
+.study-app[data-theme] a.study-current-module{background:#eff6ff;box-shadow:inset 4px 0 var(--action-blue)}
+.study-app[data-theme="dark"] a.study-current-module{background:#112044}
+.study-current-module .study-current-material-badge{margin-bottom:6px}
+.study-current-material-badge{display:inline-block;max-width:100%;padding:4px 8px;border-radius:6px;background:#1d4ed8;color:#fff;font-size:11px;font-weight:750;line-height:1.4;letter-spacing:.04em;text-transform:uppercase}
+.study-current-material{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;color:var(--muted);font-size:12px;line-height:1.4}
 .study-app[data-theme] button:not(:disabled):not(.study-answer):not(.study-diagram-open):not(.study-calendar-open),
 .study-app[data-theme] a.study-primary,
 .study-app[data-theme] .study-notes-topic summary{background:var(--action-blue);color:#fff;border-color:var(--action-blue)}

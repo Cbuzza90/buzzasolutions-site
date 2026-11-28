@@ -113,6 +113,11 @@ export function nextCourseTest(courseSlug, tests = upcomingTests, now = new Date
   return { ...test, days, urgency, hue };
 }
 
+export function currentTestingMaterial(courseSlug, now = new Date()) {
+  const test = nextCourseTest(courseSlug, upcomingTests, now);
+  return test?.moduleSlug && !test.possible ? test : null;
+}
+
 export function sortCoursesByNextTest(courses, tests = upcomingTests, now = new Date()) {
   const dates = new Map(courses.map(course => [course.slug, nextCourseTest(course.slug, tests, now)?.days ?? Infinity]));
   return [...courses].sort((a, b) => dates.get(a.slug) - dates.get(b.slug) || Number(Boolean(b.hasTests)) - Number(Boolean(a.hasTests)));
