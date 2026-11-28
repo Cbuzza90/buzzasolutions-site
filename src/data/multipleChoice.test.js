@@ -9,13 +9,15 @@ import { structuresPostedQuestions } from "./structuresPostedPractice.js";
 import { measuringToolsQuestions } from "./measuringToolsPractice.js";
 import { electricityEasyQuestions } from "./electricityEasyReview.js";
 import { aerodynamicsModule3Families } from "./aerodynamicsModule3.js";
+import { systemsModule3Easy, systemsModule3Medium } from "./systemsModule3.js";
 import { shufflePractice, scoreAnswers } from "../pages/safetyTestLogic.js";
 const banks = ["safety-module1-test1.json", "safety-module1-test2.json", "safety-module1-recall.json", "systems-hydraulics-test1.json", "electricity-module1-test1.json"].map(name => JSON.parse(readFileSync(new URL(name, import.meta.url), "utf8")));
 banks.push(enginesTest3EasyQuestions, enginesTest3Questions, systemsMixedQuestions, torqueQuestions, electricityEasyQuestions, humanFactorsQuestions, measuringToolsQuestions, structuresPostedQuestions);
 banks.push(...aerodynamicsModule3Families.filter(family => family.kind === "choice").map(family => family.questions));
+banks.push(systemsModule3Easy, systemsModule3Medium);
 
 test("every playable bank uses four unique choices and a valid answer key", () => {
-  assert.deepEqual(banks.map(bank => bank.length), [24, 24, 24, 40, 64, 37, 108, 83, 50, 40, 32, 54, 26, 87, 52]);
+  assert.deepEqual(banks.map(bank => bank.length), [24, 24, 24, 40, 64, 37, 108, 83, 50, 40, 32, 54, 26, 87, 52, 115, 46]);
   for (const bank of banks) for (const q of bank) {
     assert.ok(q.prompt && q.explanation, String(q.id));
     assert.equal(q.options.length, 4, String(q.id));

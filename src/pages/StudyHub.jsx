@@ -107,7 +107,11 @@ const courseModules = {
     { slug: "human-factors", title: "Human Factors Quiz", description: "PEAR, Dirty Dozen & error models" },
   ],
   structures: [{ slug: "module-2", title: "Module 2", description: "Measuring tools · Safetying, cables & hardware" }],
-  systems: [{ slug: "module-2", title: "Module 2", description: "Hydraulic components & pneumatics · Easy, Medium & Hard" }, { slug: "module-1", title: "Module 1", description: "Hydraulics · Choice, recall & diagrams" }],
+  systems: [
+    { slug: "module-3", title: "Module 3", description: "Fluid lines, fittings, pneumatic backup & hydraulic power" },
+    { slug: "module-2", title: "Module 2", description: "Hydraulic components & pneumatics · Easy, Medium & Hard" },
+    { slug: "module-1", title: "Module 1", description: "Hydraulics · Choice, recall & diagrams" },
+  ],
 };
 
 function CourseDetail() {
@@ -210,6 +214,9 @@ export default function StudyHub() {
         <Route path="/study/systems/module-2" element={<SystemsModule2TestList />} />
         <Route path="/study/systems/module-2/notes" element={<CourseStudyNotes basePath="/study/systems/module-2" />} />
         <Route path="/study/systems/module-2/:testSlug" element={<SystemsModule2Practice />} />
+        <Route path="/study/systems/module-3" element={<SystemsModule2TestList moduleNumber={3} />} />
+        <Route path="/study/systems/module-3/notes" element={<CourseStudyNotes />} />
+        <Route path="/study/systems/module-3/:testSlug" element={<SystemsModule2Practice moduleNumber={3} />} />
         <Route path="/study/:slug/:module/notes" element={<CourseStudyNotes />} />
         <Route path="/study/systems/module-1/practice-1" element={<SystemsPractice />} />
         <Route path="/study/systems/module-1/practice-2" element={<SystemsMixedPractice />} />

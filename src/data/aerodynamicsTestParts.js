@@ -2,16 +2,9 @@ import { aerodynamicsChoiceQuestions, aerodynamicsRecallQuestions, aerodynamicsM
 import { aerodynamicsReviewQuestions } from "./aerodynamicsReviewPractice.js";
 import { aeroChoiceKey, aeroRecallKey } from "../pages/aerodynamicsProgress.js";
 
-export function splitQuestionBank(questions, maximum = 39) {
-  const count = Math.ceil(questions.length / maximum);
-  const size = Math.floor(questions.length / count), extra = questions.length % count;
-  let offset = 0;
-  return Array.from({length:count}, (_,i) => {
-    const part = questions.slice(offset, offset + size + Number(i < extra));
-    offset += part.length;
-    return part;
-  });
-}
+import { splitQuestionBank } from "./splitQuestionBank.js";
+export { splitQuestionBank } from "./splitQuestionBank.js";
+
 export const aerodynamicsTestFamilies = [
   { id:"review", title:"Review & Practice Quiz", difficulty:"easy", kind:"choice", suffix:"practice-1", questions:aerodynamicsReviewQuestions, fullKey:`${aerodynamicsModule2Path}/practice-1` },
   { id:"choice", title:"Notes Practice", difficulty:"medium", kind:"choice", suffix:"practice-2", questions:aerodynamicsChoiceQuestions, fullKey:aeroChoiceKey },

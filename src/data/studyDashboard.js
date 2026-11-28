@@ -22,6 +22,7 @@ import safety3 from "./safety-module1-recall.json" with { type: "json" };
 import { systemsHydraulicsQuestions } from "./systemsHydraulics.js";
 import { systemsMixedQuestions } from "./systemsMixedTest.js";
 import { systemsModule2Parts } from "./systemsModule2.js";
+import { systemsModule3Parts } from "./systemsModule3.js";
 import { electricityRecallQuestions, systemsRecallQuestions, systemsAppliedRecallQuestions } from "./typedReviewQuestions.js";
 import { readPracticeRecord, restorePracticeAttempt, loadHighestScore } from "../pages/practiceProgress.js";
 import { restoreTypedAttempt, loadTypedBest, gradeTypedAnswer } from "../pages/typedPracticeLogic.js";
@@ -38,6 +39,7 @@ export const dashboardTests = [
   mathTest2Extended,
   mathTest2Grouped,
   ...systemsModule2Parts,
+  ...systemsModule3Parts,
   safetyTest2Review,
   ...safetyEasyReviewParts,...safetyModule2Parts,
   { ...choice("publications-worksheet", "Publications", "module-2", "Test 2 Worksheet Practice", techPubWorksheetQuestions, "practice-1"), course:"Technical Publications" },

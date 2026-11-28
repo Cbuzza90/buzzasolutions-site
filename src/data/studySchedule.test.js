@@ -120,6 +120,7 @@ test("completed Systems Module 1 stays complete alongside the next Systems test"
   assert.equal(nextCourseTest("systems", upcomingTests, "2026-10-16").date, "2026-11-13");
   assert.equal(visibleTests(upcomingTests, "2026-10-16").filter(item => item.courseSlug === "systems").length, 2);
   assert.equal(nextCourseTest("systems", upcomingTests, "2026-11-28").date, "2026-12-04");
+  assert.equal(nextCourseTest("systems", upcomingTests, "2026-11-28").moduleSlug, "module-3");
   assert.equal(nextCourseTest("systems", upcomingTests, "2026-12-04").days, 0);
   assert.equal(nextCourseTest("systems", upcomingTests, "2026-12-05"), null);
   assert.equal(nextCourseTest("aerodynamics", upcomingTests, "2026-12-04").moduleSlug, "module-3");

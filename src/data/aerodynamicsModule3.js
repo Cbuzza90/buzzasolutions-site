@@ -2,7 +2,7 @@ import { aerodynamicsModule3Easy } from "./aerodynamicsModule3Quiz.js";
 import { mediumItems } from "./aerodynamicsModule3Medium.js";
 import { aerodynamicsModule3Hard } from "./aerodynamicsModule3Recall.js";
 import { aerodynamicsModule3Diagrams, aerodynamicsModule3Path } from "./aerodynamicsModule3Notes.js";
-import { splitQuestionBank } from "./aerodynamicsTestParts.js";
+import { splitQuestionBank } from "./splitQuestionBank.js";
 
 export const aerodynamicsModule3Medium = mediumItems.map(([id, pages, prompt, options, explanation, diagramKey]) => ({
   id: `aero3-medium-${id}`,
