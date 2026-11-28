@@ -8,6 +8,8 @@ import { safetyModule2Choice, safetyModule2Recall } from "./safetyModule2.js";
 import { safetyEasyReviewQuestions } from "./safetyEasyReview.js";
 import { safetyTest2ReviewQuestions } from "./safetyTest2Review.js";
 import { techPubWorksheetQuestions, techPubMediumQuestions } from "./techPubWorksheetPractice.js";
+import { techPubModule3Families } from "./techPubModule3.js";
+import { techPubModule3Path } from "./techPubModule3Notes.js";
 import { cotterPinQuestions } from "./cotterPinPractice.js";
 import electricitySource from "./electricity-module1-test1.json" with { type: "json" };
 import { electricityEasyQuestions } from "./electricityEasyReview.js";
@@ -41,6 +43,7 @@ export const practiceBanksByModule = {
   [systemsModule3Path]: systemsModule3Families.map(family => family.questions),
   "/study/safety/module-2": [safetyModule2Choice,safetyModule2Recall,safetyEasyReviewQuestions,safetyTest2ReviewQuestions],
   "/study/publications/module-2": [ataCodeQuestions, techPubWorksheetQuestions, techPubMediumQuestions],
+  [techPubModule3Path]: techPubModule3Families.map(family => family.questions),
   [enginesTest3Path]: [enginesTest3EasyQuestions, enginesTest3Questions],
   "/study/engines/module-2": [enginesReviewQuestions, enginesLectureQuestions],
   "/study/aerodynamics/module-2": [aerodynamicsReviewQuestions, aerodynamicsChoiceQuestions, aerodynamicsRecallQuestions],
@@ -50,6 +53,12 @@ export const practiceBanksByModule = {
   "/study/electricity/module-1": [electricitySource, electricityEasyQuestions, electricityRecallQuestions],
   "/study/systems/module-1": [systemsHydraulicsQuestions, systemsMixedQuestions, systemsRecallQuestions, systemsAppliedRecallQuestions],
   "/study/structures/module-2": [...structuresHardwareQuizParts.map(part => part.questions)],
+};
+
+const namedModuleFamilies = {
+  [aerodynamicsModule3Path]: aerodynamicsModule3Families,
+  [systemsModule3Path]: systemsModule3Families,
+  [techPubModule3Path]: techPubModule3Families,
 };
 
 function referenceText(question) {
@@ -68,8 +77,7 @@ export function practiceQuestionNotes(basePath) {
   const seenAerodynamicsReferences = new Set();
   return (practiceBanksByModule[basePath] ?? []).map((questions, index) => {
     const enginesTitle = basePath === enginesTest3Path && (questions === enginesTest3EasyQuestions ? enginesTest3EasyTitle : enginesTest3MediumTitle);
-    const moduleFamilies = basePath === systemsModule3Path ? systemsModule3Families : aerodynamicsModule3Families;
-    const moduleTitle = moduleFamilies.find(family => family.questions === questions)?.title;
+    const moduleTitle = namedModuleFamilies[basePath]?.find(family => family.questions === questions)?.title;
     const title = moduleTitle || enginesTitle || (questions === electricityBoldQuestions ? "Bold-Text Review" : structuresHardwareQuizParts.find(part => part.questions === questions)?.title ?? (questions === mathTest2Questions ? "Math Test 2 · 30-question practice" : questions === mathTest2ExtendedQuestions ? "Math Test 2 · Extended practice" : questions === mathTest2GroupedQuestions ? "Math Test 2 · Five of each type" : questions === systemsModule2Easy ? "Systems Test 2 · Easy Review" : questions === systemsModule2Medium ? "Systems Hydraulic Components · Medium" : questions === systemsModule2Hard ? "Systems Component Recall · Hard" : questions === safetyTest2ReviewQuestions ? "Safety Test 2 Review" : questions === techPubWorksheetQuestions ? "Test 2 Worksheet Practice" : questions[0]?.answer ? `One-Word Test #${++typedNumber}` : `Practice Test #${++choiceNumber}`));
     return {
       id: `practice-reference-${index + 1}`,

@@ -1,5 +1,5 @@
 import { structuresSizingGuide } from "../data/structuresSizingGuide.js";
-import TechPubPractice, { TechPubTestList, TechPubWorksheetPractice, TechPubMediumPractice } from "./TechPubPractice";
+import TechPubPractice, { TechPubTestList, TechPubWorksheetPractice, TechPubMediumPractice, TechPubModule3TestList, TechPubModule3Practice } from "./TechPubPractice";
 import AtaStudySheet from "./AtaStudySheet";
 import SafetyModule2Practice, { SafetyModule2TestList } from "./SafetyModule2Practice";
 import { studyPracticeNavigation } from "./studyPracticeNavigation.js";
@@ -91,7 +91,10 @@ function CourseList() {
 // All course sections share the same active-first ordering.
 const courseModules = {
   math: [{ slug: "module-2", title: "Test 2", description: "30-question test & 60-question extended practice · Math, physics & engines" }],
-  publications: [{ slug: "module-2", title: "Module 2", description: "Test 2 worksheet, manuals, stations & ATA codes" }],
+  publications: [
+    { slug: "module-2", title: "Module 2", description: "Test 2 worksheet, manuals, stations & ATA codes" },
+    { slug: "module-3", title: "Module 3", description: "Fault reporting, wiring schematics & manual lookup" },
+  ],
   engines: [
     { slug: "module-3", title: "Test 3", description: "Operating cycles, ignition, induction & engine performance" },
     { slug: "module-2", title: "Test 2", description: "Reciprocating-engine oil & lubrication" },
@@ -154,6 +157,9 @@ export default function StudyHub() {
         <Route path="/study/publications/module-2/ata-codes" element={<TechPubPractice />} />
         <Route path="/study/publications/module-2/practice-1" element={<TechPubWorksheetPractice />} />
         <Route path="/study/publications/module-2/practice-2" element={<TechPubMediumPractice />} />
+        <Route path="/study/publications/module-3" element={<TechPubModule3TestList />} />
+        <Route path="/study/publications/module-3/notes" element={<CourseStudyNotes />} />
+        <Route path="/study/publications/module-3/:testSlug" element={<TechPubModule3Practice />} />
         <Route path="/study/engines/module-3" element={<EnginesTest3List />} />
         <Route path="/study/engines/module-3/practice-1" element={<EnginesTest3Practice />} />
         <Route path="/study/engines/module-3/practice-2" element={<EnginesTest3Practice easy />} />

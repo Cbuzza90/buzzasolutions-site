@@ -10,6 +10,7 @@ import { safetyModule2NoteSections, safetyModule2PictogramDiagram } from "./safe
 import { safetyEasyReviewNoteSections, safetyEasyReviewDiagrams } from "./safetyEasyReview.js";
 import { safetyTest2ReviewNoteSections } from "./safetyTest2Review.js";
 import { techPubWorksheetNoteSections, techPubMediumNoteSections, techPubSourceLimit } from "./techPubWorksheetPractice.js";
+import { techPubModule3Diagrams, techPubModule3NoteSections, techPubModule3Path } from "./techPubModule3Notes.js";
 import { cotterPinNoteSections, cotterPinSource } from "./cotterPinPractice.js";
 import { resistorNoteSections } from "./resistorBands.js";
 import { enginesTest3Diagrams, enginesTest3NoteSections, enginesTest3Path } from "./enginesTest3.js";
@@ -30,6 +31,18 @@ import { systemsDiagrams } from "./systemsMixedTest.js";
 // Register notes for the exact module. A new module must not silently inherit
 // unrelated notes just because it belongs to the same course.
 export const studyNotesByModule = {
+  [techPubModule3Path]: {
+    course: "Technical Publications",
+    sections: techPubModule3NoteSections,
+    diagrams: techPubModule3Diagrams,
+    defaultOpenId: "techpub3-faults",
+    intro: "Review fault reporting, schematic symbols and wire identifiers. Practise locating the relevant Boeing 757, MD Helicopters and Robinson R44 manual entries, and enlarge the R44 resistance chart.",
+    basis: "AMEM 10033 Test 3 Part 1 Study Package (written review, lectures and both worksheets) and Part 2 Robinson R44 Manual. The MD manual is included in Part 1. References give printed manual and PDF pages where applicable. See Source checks for the three Boeing fault-code items that need the class reference.",
+    sources: [
+      { title: "Boeing 757 FIM D633N632 · EICAS message list", url: "https://electronicsandbooks.com/edt/manual/Hardware/B/Boeing/757/757_GUI_FIM_D633N632_TD/PDF/FM___061.PDF" },
+      { title: "Boeing 757 AMM D633N132 · Chapter 29 hydraulic power", url: "https://electronicsandbooks.com/edt/manual/Hardware/B/Boeing/757/757_GUI_AMM_D633N132_TD/PDF/29___060.pdf" },
+    ],
+  },
   [systemsModule3Path]: {
     course: "Systems",
     sections: systemsModule3NoteSections,

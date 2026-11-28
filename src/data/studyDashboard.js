@@ -8,6 +8,7 @@ import { safetyModule2Parts } from "./safetyModule2.js";
 import { safetyEasyReviewParts } from "./safetyEasyReview.js";
 import { safetyTest2Review } from "./safetyTest2Review.js";
 import { techPubWorksheetQuestions, techPubMediumQuestions, techPubMediumProgressKey } from "./techPubWorksheetPractice.js";
+import { techPubModule3Parts } from "./techPubModule3.js";
 import { aerodynamicsTestParts } from "./aerodynamicsTestParts.js";
 import { aerodynamicsModule3Parts } from "./aerodynamicsModule3.js";
 import electricity from "./electricity-module1-test1.json" with { type: "json" };
@@ -45,6 +46,7 @@ export const dashboardTests = [
   { ...choice("publications-worksheet", "Publications", "module-2", "Test 2 Worksheet Practice", techPubWorksheetQuestions, "practice-1"), course:"Technical Publications" },
   { ...choice("publications-medium", "Publications", "module-2", "Project & Worksheet Practice · Medium", techPubMediumQuestions, "practice-2", techPubMediumProgressKey), course:"Technical Publications" },
   { ...choice("ata-codes", "Publications", "module-2", "ATA Review Chapters", ataCodeQuestions, "ata-codes", ataProgressKey), course:"Technical Publications" },
+  ...techPubModule3Parts,
   choice("engines-test-3-easy", "Engines", "module-3", enginesTest3EasyTitle, enginesTest3EasyQuestions, "practice-2"),
   choice("engines-test-3", "Engines", "module-3", enginesTest3MediumTitle, enginesTest3Questions, "practice-1"),
   choice("engines-review", "Engines", "module-2", "Review Questions", enginesReviewQuestions, "practice-1"),

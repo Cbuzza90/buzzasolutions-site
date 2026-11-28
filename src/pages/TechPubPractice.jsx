@@ -1,10 +1,39 @@
-import { Link } from "react-router-dom";
+import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowLeft, ChevronRight } from "lucide-react";
 import { ModuleStudyOverview } from "./StudentDashboard";
 import MultipleChoicePractice from "./MultipleChoicePractice";
 import PracticeRecordBadge from "./PracticeRecordBadge";
 import { ataChapters, ataCodeQuestions, ataModulePath, ataPracticePath, ataProgressKey, ataStudySheetPath } from "../data/ataCodePractice.js";
 import { techPubWorksheetQuestions, techPubWorksheetPath, techPubMediumQuestions, techPubMediumPath, techPubMediumProgressKey } from "../data/techPubWorksheetPractice.js";
+import { techPubModule3Families, techPubModule3Parts } from "../data/techPubModule3.js";
+import { techPubModule3Path } from "../data/techPubModule3Notes.js";
+
+export function TechPubModule3TestList() {
+  return <section className="study-detail">
+    <p className="study-eyebrow">TECHNICAL PUBLICATIONS / DOCUMENTS</p>
+    <h1>Module 3</h1>
+    <p className="study-detail-description">Test 3 covers fault reporting, wiring schematics and aircraft manual lookup.</p>
+    <ModuleStudyOverview basePath={techPubModule3Path} />
+    {techPubModule3Families.map(family => <div key={family.difficulty}>
+      <h2>{family.label} · {family.title}</h2>
+      <p className="study-detail-description">{family.description}</p>
+      {techPubModule3Parts.filter(part => part.difficulty === family.difficulty).map(part =>
+        <Link key={part.slug} className="study-option-link study-test-link" to={part.path}>
+          <span className="study-test-link-heading"><strong>{part.title}</strong><span className="study-test-badges"><span className="study-difficulty" data-difficulty={part.difficulty}>{part.label} difficulty</span><span className="study-format-badge">Multiple Choice</span></span></span>
+          <span className="study-test-link-description">{part.questions.length} questions · Shuffled order <ChevronRight size={19} /></span>
+          <PracticeRecordBadge questions={part.questions} testId={part.storageId} />
+        </Link>)}
+    </div>)}
+    <div className="study-flow-actions"><Link to="/study/publications"><ArrowLeft size={18} /> Technical Publications</Link></div>
+  </section>;
+}
+
+export function TechPubModule3Practice() {
+  const { testSlug } = useParams();
+  const part = techPubModule3Parts.find(item => item.suffix === testSlug);
+  if (!part) return <Navigate to={techPubModule3Path} replace />;
+  return <MultipleChoicePractice key={part.path} questions={part.questions} progressKey={part.storageId} testNumber={part.number} testTitle={`${part.title} · ${part.label} difficulty`} course={part.course} basePath={techPubModule3Path} />;
+}
 
 export function TechPubTestList() {
   return <section className="study-detail">

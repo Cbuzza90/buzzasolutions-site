@@ -1,0 +1,147 @@
+export const techPubModule3Path = "/study/publications/module-3";
+
+function diagram(name, width, height, alt) {
+  return {
+    src: `/publications/module-3/${name}.webp`,
+    alt,
+    crop: { x: 0, y: 0, width, height, imageWidth: width, imageHeight: height },
+  };
+}
+
+export const techPubModule3Diagrams = {
+  wireCode: diagram("wire-code", 1141, 434, "Piper PA-28-181 wire-coding example. P is circuit function, 7 is wire number, A is segment and 20 is the separate gauge callout."),
+  airDataBus: diagram("air-data-bus", 901, 143, "Two paired-line air-data inputs point right. The circled No. 2 input leaves M101, the right air data computer at E2–3, toward flap/slat electronics."),
+  trimResistance: diagram("r44-trim-resistance", 775, 183, "R44 section 14.720 strain gage bridge resistance chart. Lateral A–P and S–R and longitudinal V–N and T–U are 350 ±3 ohms. Lateral A–S, A–R, P–S and P–R and longitudinal V–T, V–U, N–T and N–U are 262 ±3 ohms."),
+};
+
+export const techPubModule3NoteSections = [
+  {
+    id: "techpub3-faults",
+    title: "Fault reporting, fault isolation and BITE",
+    items: [
+      ["FRM · Fault Reporting Manual", "Find a code from the observed symptom and conditions. The leading digits identify the ATA chapter. In the fuel example 28 111 11, ATA 28 identifies fuel. Part 1 PDF pp. 8–11."],
+      ["FIM · Fault Isolation Manual", "Use the reported symptom, FRM code or EICAS message to find an isolation task. The task guides checks and refers to the Aircraft Maintenance Manual (AMM) for applicable work. Part 1 PDF pp. 8–12, 22–24."],
+      ["Logbook discrepancy", "Record the symptom, the relevant conditions and the fault code when applicable. Follow the prescribed isolation and correction, complete the required checks and record the work. Part 1 PDF pp. 19, 22–24."],
+      ["Generator example", "The lecture pairs FRM code 24 101001 with 24-10 Task 501. Candidate causes include the GCU, wiring, generator and low oil. In this example, the checks identify low oil. Part 1 PDF pp. 22–24."],
+      ["EICAS · Engine Indicating and Crew Alert System", "Also called Engine Indicating and Crew Alerting System. It provides engine indications, system information and annunciations. A displayed EICAS message and an observed symptom are different ways to report a fault. Part 1 PDF pp. 9, 12–14."],
+      ["Pilot-observed fault", "Reported by flight crew during preflight, flight or shutdown checks, such as an unexpected gauge reading or warning light. Part 1 PDF p. 16."],
+      ["Cabin fault", "Reported by cabin crew, such as a defective reading light, passenger address system or bin latch. Part 1 PDF p. 17."],
+      ["Ground crew report", "Reported during ground handling or servicing, such as a fuel panel reading or failed cargo-bay light. Part 1 PDF p. 18."],
+      ["Maintenance-observed fault", "Found during maintenance inspections or tests, including a BITE check. Part 1 PDF pp. 19–20."],
+      ["BITE · Built-In Test Equipment", "Built-in diagnostic features can use lights, readouts or test options. Depending on the equipment, these can report internal faults, system information and input faults. Start with the reported symptom and use the applicable isolation task to check the unit and its inputs. Part 1 PDF pp. 9, 20–21."],
+    ],
+  },
+  {
+    id: "techpub3-wiring",
+    title: "Wiring publications, wire codes and equipment labels",
+    diagramKeys: ["wireCode"],
+    items: [
+      ["WDM · Wiring Diagram Manual", "Shows wires, segments, connector identifiers and terminations. The course WDM example follows ATA Specification 100 and has ASM, AWM and AWL volumes. Part 1 PDF pp. 31–35, 44."],
+      ["SSM · System Schematic Manual", "Uses symbols to show functional relationships for troubleshooting. The course also uses the plural expansion Systems Schematics Manual. Part 1 PDF pp. 8, 31, 37."],
+      ["ASM · Aircraft Schematic Manual", "The schematic volume in the course wiring set. Use it to follow functional components and their interfaces. Part 1 PDF p. 44."],
+      ["AWM · Aircraft Wiring Manual", "The wiring manual volume in the course wiring set. Part 1 PDF p. 44."],
+      ["AWL · Aircraft Wiring List", "The list volume in the course wiring set. Part 1 PDF pp. 31, 44."],
+      ["Circuit function", "The first letter P in the Piper marking P7A identifies the circuit function. Part 1 PDF pp. 41–43."],
+      ["Wire number", "The 7 in P7A identifies the wire. Part 1 PDF pp. 41–43."],
+      ["Wire segment", "The A in P7A identifies a section of the numbered wire. Part 1 PDF pp. 41–43."],
+      ["Wire gauge", "The diagram separately marks wire gauge as 20 beside P7A. Part 1 PDF pp. 41–43."],
+      ["ATA wiring-diagram reference", "Look inside the component box at its upper corner for the applicable WDM ATA reference. Part 1 PDF pp. 32, 73–74."],
+      ["Equipment number", "M10062 is the equipment identifier in M10062 STANDBY PWR CONT PANEL (P5). Find it below the component box along with the name and location. Part 1 PDF pp. 2, 32, 60–61."],
+      ["Nomenclature", "STANDBY PWR CONT PANEL names the standby power control panel. The nomenclature can also include modifiers that distinguish components with similar names. Part 1 PDF pp. 2, 32, 62–63."],
+      ["Physical location", "P5 is the panel in the review example and E8 is the location for M1081 L EICAS CMPTER (E8). The location can be a panel, rack, zone or coordinates. Part 1 PDF pp. 2, 32, 68–69."],
+    ],
+  },
+  {
+    id: "techpub3-schematics",
+    title: "Schematic levels, normal configuration and LRUs",
+    diagramKeys: ["airDataBus"],
+    items: [
+      ["Block schematic", "Shows the major functions, groupings and interfaces. Use it to get oriented before following detailed connections. Part 1 PDF pp. 45–48."],
+      ["Simplified schematic", "Shows more functional detail than a block diagram. The simplified level omits physical locations, wire numbers and pin-to-pin detail. Part 1 PDF pp. 49–51."],
+      ["Comprehensive schematic", "Supports isolation to the LRU level and supplies connection pin and physical location references. Part 1 PDF pp. 52–53."],
+      ["Preferred schematic layout", "Power and signals normally flow left to right, from source to load. Where practical, place forward at left, aft at right, aircraft right at the top and aircraft left at the bottom. Part 1 PDF pp. 55–56."],
+      ["Normal SSM aircraft state", "Parked on landing gear, engines shut down and reversers locked closed. Flaps, slats and speed brakes are retracted. Doors and gear doors are closed and the parking brake is applied. Part 1 PDF pp. 57–58."],
+      ["Normal SSM electrical state", "Electrical equipment is de-energized with controls in normal, AUTO or OFF positions as applicable. Check the sheet for notes specifying a different condition. Part 1 PDF pp. 57–58."],
+      ["Nominal values", "Schematic values explain operation. Use the applicable AMM for rigging and calibration limits. Part 1 PDF p. 59."],
+      ["LRU · Line Replaceable Unit", "Designed to be changed on the aircraft during line maintenance. Equipment designators identify items independently of whether they are LRUs. Part 1 PDF pp. 60, 64–66."],
+      ["Home system and solid wide outline", "The main function of the LRU determines its home ATA system. A solid wide outline marks an LRU on its home drawing. A solid thin outline denotes a non-LRU. Part 1 PDF pp. 64–65."],
+      ["Z-break", "Indicates an incomplete component representation. The drawing shows the part needed to explain the system under discussion. Part 1 PDF pp. 64–65."],
+      ["Data bus", "A connection carrying data between units. In the air-data drawing, parallel lines show the path and the arrow points to the receiving unit. Part 1 PDF pp. 71–72."],
+      ["ADIRU · Air Data Inertial Reference Unit", "The term combines the air-data and inertial reference functions. Part 1 PDF p. 9."],
+      ["FSEU · Flap Slat Electronics Unit", "The schematic shows flap/slat electronics receiving position and air-data inputs. Part 1 PDF pp. 9, 69, 72."],
+      ["FMC · Flight Management Computer", "The computer associated with flight management functions. Part 1 PDF p. 9."],
+      ["EDP · Engine Driven Pump", "The hydraulic pump driven by the engine. The B757 exercise refers to the pump’s operating state along with pressure fluctuation. Part 1 PDF pp. 9, 76."],
+    ],
+  },
+  {
+    id: "techpub3-boeing",
+    title: "Boeing 757 EICAS and hydraulic manual lookup",
+    items: [
+      ["EICAS level A", "Warning. Boeing 757 FIM D633N632, EICAS Message List pp. 1–2."],
+      ["EICAS level B", "Caution. C HYD SYS PRESS is a level B low center hydraulic pressure message under ATA 29. Boeing 757 FIM D633N632, EICAS Message List pp. 1–2, 9."],
+      ["EICAS level C", "Advisory. Boeing 757 FIM D633N632, EICAS Message List pp. 1–2."],
+      ["EICAS level M", "Maintenance. Boeing 757 FIM D633N632, EICAS Message List pp. 1–2."],
+      ["ATA 29 hydraulic fault lookup", "Start with the hydraulic chapter and match the reporter and full symptom pattern to the applicable fault reporting index. PTU means power transfer unit. Part 1 PDF p. 76."],
+      ["C4023 circuit breaker", "Published example: panel P11, position 11D28. Select the exact equipment ID in the Boeing 757 AMM D633N132 component index, 29-11-00, Figure 101 sheet 1, p. 101."],
+      ["C4014 circuit breaker", "Published example: panel P11, position 11K24. Boeing 757 AMM D633N132, 29-11-00, Figure 101 sheet 1, p. 101."],
+      ["Right system heat exchanger", "Published example: 641BB. The left system uses 541BB. Boeing 757 AMM D633N132, 29-11-26, p. 404."],
+      ["Center hydraulic system reservoir", "Published example: 197KL, zone 197. Boeing 757 AMM D633N132, 29-11-21, p. 401."],
+    ],
+  },
+  {
+    id: "techpub3-md",
+    title: "MD Helicopters worksheet lookups",
+    items: [
+      ["Heated pitot-static troubleshooting", "CSP-HMI-3 95-10-10, p. 210, Table 201. Part 1 PDF p. 189."],
+      ["Standard pitot-static troubleshooting", "CSP-HMI-3 95-10-00, p. 207, Table 201. For an erratic airspeed or altimeter indication, the table pairs pressure-line leaks with tightening connections or replacing damaged connectors or lines. It also lists ice or water and defective interconnecting lines. A high reading is paired with improper venting and clearing the lines. Part 1 PDF p. 177."],
+      ["Vertical speed indicator", "95-10-30, p. 205, Table 201. VSI erroneous with other indications correct points to a defective indicator and replacement. If another indication is also erroneous, the separate row points to a static line. Part 1 PDF p. 216."],
+      ["All position lights out", "96-40-00, p. 201, Table 201. A defective position light circuit breaker is the probable cause listed, with replacement as the corrective action. Part 1 PDF p. 563."],
+      ["One Collins intercom channel out", "97-02-00, p. 102, Table 101. With the radio, other channels and second system good, the chart points to the ICS control panel and lists repair or replacement. Part 1 PDF p. 649."],
+      ["Thermocouple harness", "95-30-00, p. 401. Correct alumel and chromel terminal installation is required for proper turbine outlet temperature (TOT) calibration and operation. ST1008 is the crimping tool for the current terminals. Part 1 PDF p. 248."],
+      ["TOT calibration procedure", "95-30-00, p. 501, section 3. The procedure lists the ST1011 turbine temperature indicating system test set and a total resistance of 8.0 ±0.05 Ω through R4 and the thermocouple system for the cited check. Part 1 PDF p. 257."],
+      ["TOT indicator exceedance monitoring data", "95-30-00, p. 506, Table 503. The C47M/600N table includes indicator scale-error entries. Use the heading, aircraft applicability and purpose to distinguish this table from the general calibration procedure. Part 1 PDF p. 262."],
+      ["Collins footswitch doubler", "97-02-00, p. 901. Part 369A2516-197 goes at WL 15.85 and RBL 19.06. Figure 902 is printed on p. 904. Part 1 PDF pp. 659, 662."],
+      ["Collins footswitch cable assembly", "Part 369A4463-3. See 97-02-00, p. 901 and Figure 901 on p. 903. Part 1 PDF pp. 659, 661."],
+      ["Collins weight and balance amendment", "97-02-00, p. 902, Table 901. Amend the records under Section 08-10. The table shows net weight +7.6 lb, arm +82.0 in and moment +626.0 in the in-lb/100 column. Part 1 PDF p. 660."],
+    ],
+  },
+  {
+    id: "techpub3-r44",
+    title: "Robinson R44 instruments, electrical and trim worksheet",
+    items: [
+      ["Fuel quantity gauge", "13.344, p. 13.4. A variable-resistance float sender follows the fuel level. Part 2 PDF p. 479."],
+      ["Ammeter and shunt", "13.345, p. 13.5. The meter indicates electrical system load. The shunt measuring the load is on the lower right of the vertical firewall in the engine compartment. Part 2 PDF p. 480."],
+      ["Airspeed indicator · No indication", "13.400 Instruments Troubleshooting Chart, p. 13.5. The four probable causes are a blocked pitot tube, a disconnected pitot tube, a kinked pitot line under the upper console and a defective airspeed indicator. Part 2 PDF p. 480."],
+      ["Starter · Low cranking speed", "14.410, item 6, p. 14.7. Follow the reference to the electrical causes and remedies under item 4, p. 14.5. Examples include low battery charge, loose connections or defective wiring, burned motor winding and bad brushes. Part 2 PDF pp. 491, 489."],
+      ["Battery consumes excessive water", "14.410, item 10, p. 14.7. Excessive water consumption in all cells points to a high charging rate. The chart calls for checking alternator control unit (ACU) output voltage and replacing it if needed. Part 2 PDF p. 491."],
+      ["Trim controller adjustment", "14.710, pp. 14.21–14.22. The manual calls for the MT547-1 set-up box and a sensitive high-impedance digital multimeter. Confirm the controller and cyclic trim assembly combination shown in the caution. Part 2 PDF pp. 515–516."],
+    ],
+  },
+  {
+    id: "techpub3-r44-resistance",
+    title: "R44 trim resistance chart and the six worksheet readings",
+    diagramKeys: ["trimResistance"],
+    items: [
+      ["Bridge resistance vs insulation", "Trim electrical troubleshooting 14.720, p. 14.22C, item 1 gives bridge resistance by pin pair. Item 2 covers insulation. Use the lateral or longitudinal column for the requested pair. Part 2 PDF p. 519."],
+      ["Lateral chart ranges", "A–P and S–R: 350 ±3 Ω (347–353 Ω). A–S, A–R, P–S and P–R: 262 ±3 Ω (259–265 Ω)."],
+      ["Longitudinal chart ranges", "V–N and T–U: 350 ±3 Ω (347–353 Ω). V–T, V–U, N–T and N–U: 262 ±3 Ω (259–265 Ω)."],
+      ["Lateral A–P", "357 Ω is above the 347–353 Ω range."],
+      ["Lateral P–S", "261 Ω is within the 259–265 Ω range."],
+      ["Lateral P–R", "266 Ω is above the 259–265 Ω range."],
+      ["Longitudinal T–U", "355 Ω is above the 347–353 Ω range."],
+      ["Longitudinal V–U", "262 Ω is within the 259–265 Ω range."],
+      ["Longitudinal N–U", "Open is outside the finite 259–265 Ω range. The manual uses the pattern of multiple infinite readings to diagnose an open circuit in a bridge."],
+    ],
+  },
+  {
+    id: "techpub3-source-checks",
+    title: "Source checks",
+    items: [
+      ["Three fields and a separate gauge", "Written review item 1 asks for three. The Piper example shows circuit function, wire number and segment in P7A, plus a separate gauge of 20. Practice covers each field. Part 1 PDF pp. 1, 41–43."],
+      ["Two pitot-static tables", "MD worksheet item 1 asks for the heated reference. The exact symptom wording in item 2 matches the standard pitot-static table. Both are numbered Table 201 within their respective sections. Part 1 PDF pp. 77, 177, 189."],
+      ["TOT worksheet wording", "Item 4 asks for calibration information including a table. The procedure starts on p. 501. Table 503 on p. 506 is specifically C47M/600N exceedance monitoring data with scale-error entries. The practice identifies each reference by its title and applicability."],
+      ["Boeing 757 activity items 4–6", "The Part 1 package gives the scenarios on p. 76. The applicable hydraulic fault-code index or the class answer key is needed to verify the exact PTU, center hydraulic quantity/pressure and EDP fluctuation codes. The other seven activity items use the cited Boeing FIM and AMM examples."],
+      ["Revision and applicability", "The printed section and page identify the manual reference. The PDF page locates it in the supplied package. Boeing lookup answers are scoped to the cited edition. For aircraft work, use current applicable maintenance data."],
+    ],
+  },
+];
