@@ -96,7 +96,10 @@ const courseModules = {
     { slug: "module-3", title: "Test 3", description: "Operating cycles, ignition, induction & engine performance" },
     { slug: "module-2", title: "Test 2", description: "Reciprocating-engine oil & lubrication" },
   ],
-  aerodynamics: [{ slug: "module-2", title: "Module 2", description: "Controls, stability, high-speed flight & aircraft structure" }],
+  aerodynamics: [
+    { slug: "module-3", title: "Module 3", description: "Helicopter controls, rotor systems & rotary-wing aerodynamics" },
+    { slug: "module-2", title: "Module 2", description: "Controls, stability, high-speed flight & aircraft structure" },
+  ],
   electricity: [{ slug: "module-2", title: "Module 2", description: "Batteries · Electromagnetic induction · DC generators & controls" }, { slug: "module-1", title: "Module 1", description: "Electrical fundamentals · Circuits & meters" }],
   safety: [
     { slug: "module-2", title: "Module 2", description: "WHMIS · Confined spaces · Flight line · Towing · Lockout/tagout" },
@@ -160,6 +163,13 @@ export default function StudyHub() {
         <Route path="/study/aerodynamics/module-2/practice-2" element={<AerodynamicsChoicePractice />} />
         <Route path="/study/aerodynamics/module-2/one-word-1/:partSlug" element={<AerodynamicsPartPractice familyId="word" />} />
         <Route path="/study/aerodynamics/module-2/one-word-1" element={<AerodynamicsWordPractice />} />
+        <Route path="/study/aerodynamics/module-3" element={<AerodynamicsTestList key="aero-module-3" moduleNumber={3} />} />
+        <Route path="/study/aerodynamics/module-3/practice-1/:partSlug" element={<AerodynamicsPartPractice key="aero-module-3-review" moduleNumber={3} familyId="review" />} />
+        <Route path="/study/aerodynamics/module-3/practice-1" element={<AerodynamicsReviewPractice moduleNumber={3} />} />
+        <Route path="/study/aerodynamics/module-3/practice-2/:partSlug" element={<AerodynamicsPartPractice key="aero-module-3-choice" moduleNumber={3} familyId="choice" />} />
+        <Route path="/study/aerodynamics/module-3/practice-2" element={<AerodynamicsChoicePractice moduleNumber={3} />} />
+        <Route path="/study/aerodynamics/module-3/one-word-1/:partSlug" element={<AerodynamicsPartPractice key="aero-module-3-word" moduleNumber={3} familyId="word" />} />
+        <Route path="/study/aerodynamics/module-3/one-word-1" element={<AerodynamicsWordPractice moduleNumber={3} />} />
         <Route path="/study" element={<Navigate to="/" replace />} />
         <Route path="/study/review/*" element={<Navigate to="/" replace />} />
         <Route path="/study/saved" element={<Navigate to="/" replace />} />

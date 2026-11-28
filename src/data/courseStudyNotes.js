@@ -15,6 +15,7 @@ import { resistorNoteSections } from "./resistorBands.js";
 import { enginesTest3Diagrams, enginesTest3NoteSections, enginesTest3Path } from "./enginesTest3.js";
 import { enginesNoteSections } from "./enginesTest2.js";
 import { aerodynamicsNoteSections, aerodynamicsDiagrams } from "./aerodynamicsModule2.js";
+import { aerodynamicsModule3Diagrams, aerodynamicsModule3NoteSections, aerodynamicsModule3Path } from "./aerodynamicsModule3Notes.js";
 import { practiceQuestionNotes } from "./practiceQuestionNotes.js";
 import { safetyNoteSections } from "./safetyStudyNotes.js";
 import { electricityNoteSections } from "./electricityStudyNotes.js";
@@ -43,6 +44,15 @@ export const studyNotesByModule = {
   },
   "/study/engines/module-2": { course: "Engines", sections: enginesNoteSections, defaultOpenId: "engines-fundamentals", intro: "Test 2: reciprocating-engine oil and lubrication. Start with the review, then use the lecture detail to distinguish systems, valves and indications.", basis: "Course basis: the supplied AMEM10057_Test2_Condensed_Codex.pdf, Section 1 (31 review entries) and Section 2 (Oil D13.01/D13.02 and D13.03 lecture digest). Answers cite PDF pages and review question/slide references. Engine-specific values and procedures are course examples; ambiguous expansion-space and pour-point wording is not turned into an exact numerical rule." },
   "/study/aerodynamics/module-2": { course: "Aerodynamics", sections: aerodynamicsNoteSections, diagrams: aerodynamicsDiagrams, defaultOpenId: "aero-axes", intro: "Controls, stability, stalls, loads, high-speed flight, fuselage, wings, empennage, landing gear, doors, control construction, engine compartment, coordinate datums, stress and load distribution.", basis: "Course basis: all sixteen supplied Module 2 presentations 14–29, the 60-entry Fall 2025 review and all 54 supplied practice-quiz prompts. Source page numbers are cited in each topic and explanation. The numerical Mach calculation is excluded; misleading absolute claims are qualified." },
+  [aerodynamicsModule3Path]: {
+    course: "Aerodynamics",
+    sections: aerodynamicsModule3NoteSections,
+    diagrams: aerodynamicsModule3Diagrams,
+    defaultOpenId: "rotor-controls",
+    intro: "Study helicopter controls, rotor aerodynamics, rotor designs, autorotation, stability and vibration. Use the labelled course diagrams and search by topic or question wording.",
+    basis: "Course basis: Module 3 Combined PDF, including the Fall 2025 keyed review (PDF pp. 508–513), and pasted quiz items 1–46. Page numbers refer to the combined PDF. See Source checks for adapted or ambiguous quiz wording.",
+    sources: [{ title: "FAA Helicopter Flying Handbook · Aerodynamics of Flight", url: "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/helicopter_flying_handbook/hfh_ch02.pdf" }],
+  },
   "/study/safety/human-factors": { course: "Safety", sections: safetyNoteSections.filter(section => ["pear", "dirty-dozen", "models", "disciplines"].includes(section.id)), defaultOpenId: "pear", intro: "Human Factors only: PEAR, Dirty Dozen, error models and disciplines.", basis: "Course basis: the supplied Safety questions and answer key. Human Factors questions retain their verified source answers." },
   "/study/safety/module-1": { course: "Safety", sections: safetyNoteSections, defaultOpenId: "fire", intro: "Shop safety, fire safety and human factors from your Safety practice sets.", basis: "Course basis: the supplied Safety questions and answer key, with fire-class symbols and agents checked against CCOHS.", sources: [{ title: "CCOHS · fire extinguishers", url: "https://www.ccohs.ca/oshanswers/safety_haz/fire_extinguishers.html" }] },
   "/study/electricity/module-1": { course: "Electricity", sections: [...electricityNoteSections, ...resistorNoteSections], resistorChart: true, defaultOpenId: "meters", intro: "Electrical fundamentals from your Test 1 study aid and supplied quiz review. The separate resistor test includes band calculations.", basis: "Course basis: AMEM 10001 Test 1 Study Aid and supplied quiz results. Ambiguous original questions were clarified in the practice bank. Resistor calculation notes follow the supplied Resistor Colour chart.ppt.", sources: [{ title: "Course resistor chart - four/five bands", url: "/electricity/resistor-colour-chart-4-5.svg" }, { title: "FAA - electrical principles and variable resistors", url: "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_65-9A.pdf" }, { title: "Fluke - resolution and accuracy", url: "https://www.fluke.com/en-us/learn/blog/digital-multimeters/accuracy-precision" }] },

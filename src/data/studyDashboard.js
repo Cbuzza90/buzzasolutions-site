@@ -9,6 +9,7 @@ import { safetyEasyReviewParts } from "./safetyEasyReview.js";
 import { safetyTest2Review } from "./safetyTest2Review.js";
 import { techPubWorksheetQuestions, techPubMediumQuestions, techPubMediumProgressKey } from "./techPubWorksheetPractice.js";
 import { aerodynamicsTestParts } from "./aerodynamicsTestParts.js";
+import { aerodynamicsModule3Parts } from "./aerodynamicsModule3.js";
 import electricity from "./electricity-module1-test1.json" with { type: "json" };
 import { electricityEasyQuestions } from "./electricityEasyReview.js";
 import { electricityModule2Parts } from "./electricityModule2.js";
@@ -47,6 +48,7 @@ export const dashboardTests = [
   choice("engines-review", "Engines", "module-2", "Review Questions", enginesReviewQuestions, "practice-1"),
   choice("engines-notes", "Engines", "module-2", "Notes & Review Practice", enginesAllNotesQuestions, "practice-2"),
   ...aerodynamicsTestParts,
+  ...aerodynamicsModule3Parts,
   choice("electricity-choice", "Electricity", "module-1", "Practice Test #1", electricity, "practice-1"),
   choice("electricity-easy", "Electricity", "module-1", "Review Practice · Easy", electricityEasyQuestions, "practice-2"),
   typed("electricity-word", "Electricity", "One-Word Test #1", electricityRecallQuestions, 1),

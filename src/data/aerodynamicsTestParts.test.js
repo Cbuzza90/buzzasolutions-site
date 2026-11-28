@@ -1,10 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { aerodynamicsTestFamilies, aerodynamicsTestParts } from "./aerodynamicsTestParts.js";
+import { aerodynamicsModule3Families, aerodynamicsModule3Parts } from "./aerodynamicsModule3.js";
 import { dashboardTests, savedTestSummary } from "./studyDashboard.js";
 import { migrateAerodynamicsParts } from "../pages/aerodynamicsPartProgress.js";
 import { newPracticeAttempt, savePracticeAttempt, restorePracticeAttempt, readPracticeRecord, recordHighestScore, loadHighestScore } from "../pages/practiceProgress.js";
-import { newTypedAttempt, saveTypedAttempt, restoreTypedAttempt, recordTypedBest, loadTypedBest } from "../pages/typedPracticeLogic.js";
+import { gradeTypedAnswer, newTypedAttempt, saveTypedAttempt, restoreTypedAttempt, recordTypedBest, loadTypedBest } from "../pages/typedPracticeLogic.js";
 import { studyPracticeNavigation } from "../pages/studyPracticeNavigation.js";
 const memory = () => {
   const entries = new Map();
@@ -12,10 +13,12 @@ const memory = () => {
 };
 test("all Aerodynamics questions survive in fixed balanced parts capped at 39, with independent navigation/storage", () => {
   assert.deepEqual(aerodynamicsTestFamilies.map(f=>f.parts.length),[4,9,8]);
+  assert.deepEqual(aerodynamicsModule3Families.map(f=>f.parts.length),[3,2,2]);
   assert.equal(aerodynamicsTestParts.length,21);
-  assert.equal(new Set(aerodynamicsTestParts.map(p=>p.path)).size,21);
-  assert.equal(new Set(aerodynamicsTestParts.map(p=>p.storageId)).size,21);
-  for (const family of aerodynamicsTestFamilies) {
+  const allParts = [...aerodynamicsTestParts, ...aerodynamicsModule3Parts];
+  assert.equal(new Set(allParts.map(p=>p.path)).size,allParts.length);
+  assert.equal(new Set(allParts.map(p=>p.storageId)).size,allParts.length);
+  for (const family of [...aerodynamicsTestFamilies, ...aerodynamicsModule3Families]) {
     assert.deepEqual(family.parts.flatMap(p=>p.questions),family.questions);
     assert.equal(new Set(family.parts.flatMap(p=>p.questions.map(q=>q.id))).size,family.questions.length);
     const counts=family.parts.map(p=>p.questions.length);
@@ -29,6 +32,18 @@ test("all Aerodynamics questions survive in fixed balanced parts capped at 39, w
   }
   assert.equal(studyPracticeNavigation("/study/electricity/module-1/resistor-band-calculations").onPractice,true);
   assert.equal(studyPracticeNavigation("/study/structures/module-2/torque-bolt-nut").onPractice,true);
+});
+
+test("Module 3 covers all 46 pasted quiz items and grades one-word recall with explicit equivalents", () => {
+  const [easy, , hard] = aerodynamicsModule3Families;
+  const quizItems = new Set(easy.questions.map(q => Number(q.id.split("-")[2])));
+  assert.deepEqual([...quizItems], Array.from({ length: 46 }, (_, i) => i + 1));
+  for (const question of hard.questions) {
+    assert.match(question.answer, /^\p{L}+$/u);
+    assert.ok(question.acceptedAnswers.every(answer => gradeTypedAnswer(question, answer)));
+    assert.equal(gradeTypedAnswer(question, question.answer.toUpperCase()), true);
+    assert.equal(gradeTypedAnswer(question, "qwerty"), false);
+  }
 });
 test("a paused shuffled full choice attempt transfers the exact choices and grading into the appropriate parts", () => {
   const storage=memory(), family=aerodynamicsTestFamilies.find(f=>f.id==="review");
