@@ -19,7 +19,7 @@ banks.push(systemsModule3Easy, systemsModule3Medium);
 banks.push(...techPubModule3Families.map(family => family.questions));
 
 test("every playable bank uses four unique choices and a valid answer key", () => {
-  assert.deepEqual(banks.map(bank => bank.length), [24, 24, 24, 40, 64, 37, 108, 83, 50, 40, 32, 54, 26, 87, 52, 115, 46, 58, 29, 39]);
+  assert.deepEqual(banks.map(bank => bank.length), [24, 24, 24, 40, 64, 37, 108, 83, 50, 40, 32, 54, 26, 87, 52, 97, 35, 58, 29, 39]);
   for (const bank of banks) for (const q of bank) {
     assert.ok(q.prompt && q.explanation, String(q.id));
     assert.equal(q.options.length, 4, String(q.id));

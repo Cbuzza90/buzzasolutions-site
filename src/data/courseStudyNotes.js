@@ -49,8 +49,8 @@ export const studyNotesByModule = {
     sections: systemsModule3NoteSections,
     diagrams: systemsModule3Diagrams,
     defaultOpenId: "systems3-tubing",
-    intro: "Study aircraft tubing and hose, pneumatic backup, hydraulic components and power transfer. Use the labelled course diagrams for identification and bend-chart lookup.",
-    basis: "Course basis: AMEM10004 Test 3 Questions and Review, practice items 1–53 (PDF pp. 1–47) and review slides (pp. 48–57). Easy covers the 51 recoverable items. Each explanation cites the relevant pages. See Source checks for missing material and adapted wording.",
+    intro: "Study aircraft tubing, fittings, hoses, hydraulic components and power transfer. Use the labelled course diagrams for identification and bend-chart lookup.",
+    basis: "Course basis: AMEM10004 Test 3 Questions and Review (PDF pp. 1–57). Easy covers the recoverable tubing, fittings, hose and hydraulics questions within the current Test 3 scope. Each explanation cites the relevant pages.",
     sources: [
       { title: "FAA · Aircraft tubing and fitting practices (AC 43.13-1B, Chapter 9)", url: "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_43.13-1B_CHG_1_Ed_Upd_FAA.pdf" },
       { title: "FAA · Fluid lines and fittings (AC 65-9A)", url: "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_65-9A.pdf" },

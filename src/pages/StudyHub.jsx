@@ -94,7 +94,7 @@ const courseModules = {
   ],
   structures: [{ slug: "module-2", title: "Module 2", description: "Measuring tools · Safetying, cables & hardware" }],
   systems: [
-    { slug: "module-3", title: "Module 3", description: "Fluid lines, fittings, pneumatic backup & hydraulic power" },
+    { slug: "module-3", title: "Module 3", description: "Fluid lines, fittings, hoses & hydraulic power" },
     { slug: "module-2", title: "Module 2", description: "Hydraulic components & pneumatics · Easy, Medium & Hard" },
     { slug: "module-1", title: "Module 1", description: "Hydraulics · Choice, recall & diagrams" },
   ],

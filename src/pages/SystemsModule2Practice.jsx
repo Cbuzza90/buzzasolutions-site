@@ -25,7 +25,7 @@ const systemsModules = {
     basePath: systemsModule3Path,
     families: systemsModule3Families,
     parts: systemsModule3Parts,
-    description: "Aircraft tubing, fittings, pneumatic backup and hydraulic power · Test 3.",
+    description: "Aircraft tubing, fittings, hoses and hydraulic power · Test 3.",
   },
 };
 

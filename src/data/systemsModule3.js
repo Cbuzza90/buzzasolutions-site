@@ -1,4 +1,3 @@
-import { splitQuestionBank } from "./splitQuestionBank.js";
 import { systems3AppliedItems } from "./systemsModule3Applied.js";
 import { systemsModule3Diagrams, systemsModule3Path } from "./systemsModule3Notes.js";
 import { systems3QuizItems } from "./systemsModule3Quiz.js";
@@ -39,13 +38,15 @@ export const systemsModule3Families = [
     description: "The supplied quiz, with matching rows and diagram identifications expanded.",
     kind: "choice",
     questions: systemsModule3Easy,
+    partStarts: ["systems3-easy-22", "systems3-easy-34-exposure"],
   },
   {
     difficulty: "medium",
     title: "Applied Notes Practice",
-    description: "Practice tube and hose selection, chart reading, component roles and emergency circuit interpretation.",
+    description: "Practice tube and hose selection, chart reading and hydraulic component roles.",
     kind: "choice",
     questions: systemsModule3Medium,
+    partStarts: ["systems3-medium-accumulator"],
   },
   {
     difficulty: "hard",
@@ -53,12 +54,15 @@ export const systemsModule3Families = [
     description: "Recall fitting features, components and their functions with typed answers.",
     kind: "typed",
     questions: systemsModule3Hard,
+    partStarts: ["systems3-hard-accumulator"],
   },
 ];
 
 let choiceNumber = 0;
-export const systemsModule3Parts = systemsModule3Families.flatMap(family =>
-  splitQuestionBank(family.questions).map((questions, index) => {
+export const systemsModule3Parts = systemsModule3Families.flatMap(family => {
+  // Keep the published test routes and their surviving question groupings.
+  const starts = [0, ...family.partStarts.map(id => family.questions.findIndex(question => question.id === id)), family.questions.length];
+  return starts.slice(0, -1).map((start, index) => {
     const number = index + 1;
     const suffix = family.kind === "typed" ? `one-word-${number}` : `practice-${++choiceNumber}`;
     const path = `${systemsModule3Path}/${suffix}`;
@@ -72,8 +76,8 @@ export const systemsModule3Parts = systemsModule3Families.flatMap(family =>
       storageId: path,
       kind: family.kind,
       difficulty: family.difficulty,
-      questions,
+      questions: family.questions.slice(start, starts[index + 1]),
       number,
     };
-  })
-);
+  });
+});
