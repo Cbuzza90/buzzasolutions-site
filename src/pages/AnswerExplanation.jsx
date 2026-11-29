@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { BookOpen, X } from "lucide-react";
+import StudyPageReferences from "./StudyPageReferences";
 
 function AnswerNotes({ question }) {
   const [open, setOpen] = useState(false);
@@ -28,6 +29,7 @@ function AnswerNotes({ question }) {
         {answer && <div className="study-learning-answer"><h3>Correct answer</h3><p>{answer}</p></div>}
         <section className="study-learning-section"><h3>Why this fits</h3><p>{question.explanation}</p></section>
         {question.learningNotes?.map(([title, text]) => <section className="study-learning-section" key={title}><h3>{title}</h3><p>{text}</p></section>)}
+        <StudyPageReferences pages={question.referencePages} />
       </div>
       <div className="study-answer-dialog-footer"><button type="button" className="study-primary" onClick={() => setOpen(false)}>Back to my answer</button></div>
     </dialog>

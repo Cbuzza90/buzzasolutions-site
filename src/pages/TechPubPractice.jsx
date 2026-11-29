@@ -14,6 +14,7 @@ export function TechPubModule3TestList() {
     <h1>Module 3</h1>
     <p className="study-detail-description">Test 3 covers fault reporting, wiring schematics and aircraft manual lookup.</p>
     <ModuleStudyOverview basePath={techPubModule3Path} />
+    <p className="study-detail-description">Look up page numbers during practice, in answer feedback or in Study notes. Choose the original course PDF from your device to view an exact page.</p>
     {techPubModule3Families.map(family => <div key={family.difficulty}>
       <h2>{family.label} · {family.title}</h2>
       <p className="study-detail-description">{family.description}</p>

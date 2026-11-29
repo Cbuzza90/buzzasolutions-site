@@ -1,4 +1,5 @@
 import AnswerExplanation from "./AnswerExplanation";
+import StudyPageReferences from "./StudyPageReferences";
 import ChartPracticeWorkspace from "./ChartPracticeWorkspace";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
@@ -82,7 +83,7 @@ export default function MultipleChoicePractice({ questions, testNumber, course, 
 
   if (complete) {
     const missed = order.filter(item => answers[item.id] !== item.correctIndex);
-    return <section className="study-detail study-test"><p className="study-eyebrow">{course.toUpperCase()} · {testTitle.toUpperCase()} · COMPLETE</p><h1 ref={headingRef} tabIndex={-1}>Nice work finishing!</h1>{savedStatus}<div className="study-result"><strong>{score}<span> / {order.length}</span></strong><p>{Math.round(score / order.length * 100)}% correct</p><p>{missed.length === 0 ? "You answered every question correctly." : `${missed.length} question${missed.length === 1 ? "" : "s"} to review below.`}</p></div><PeerTutoringSupport justCompleted={justCompleted} score={score} total={order.length} course={course} /><StudyNotesGuide basePath={basePath} />{missed.length > 0 && <section className="study-missed"><h2>Review your mistakes</h2>{missed.map(item => <article key={item.id}><h3>{item.prompt}</h3><p className="study-missed-answer">Your answer: {letters[answers[item.id]]}. {item.options[answers[item.id]]}</p><p><strong>Correct: {letters[item.correctIndex]}. {item.options[item.correctIndex]}</strong></p><p>{item.explanation}</p></article>)}</section>}<div className="study-flow-actions"><Link to={basePath}><ArrowLeft size={18} /> Tests</Link><button className="study-primary" onClick={restart}><RotateCcw size={18} /> Try again</button></div></section>;
+    return <section className="study-detail study-test"><p className="study-eyebrow">{course.toUpperCase()} · {testTitle.toUpperCase()} · COMPLETE</p><h1 ref={headingRef} tabIndex={-1}>Nice work finishing!</h1>{savedStatus}<div className="study-result"><strong>{score}<span> / {order.length}</span></strong><p>{Math.round(score / order.length * 100)}% correct</p><p>{missed.length === 0 ? "You answered every question correctly." : `${missed.length} question${missed.length === 1 ? "" : "s"} to review below.`}</p></div><PeerTutoringSupport justCompleted={justCompleted} score={score} total={order.length} course={course} /><StudyNotesGuide basePath={basePath} />{missed.length > 0 && <section className="study-missed"><h2>Review your mistakes</h2>{missed.map(item => <article key={item.id}><h3>{item.prompt}</h3><p className="study-missed-answer">Your answer: {letters[answers[item.id]]}. {item.options[answers[item.id]]}</p><p><strong>Correct: {letters[item.correctIndex]}. {item.options[item.correctIndex]}</strong></p><p>{item.explanation}</p><StudyPageReferences pages={item.referencePages} /></article>)}</section>}<div className="study-flow-actions"><Link to={basePath}><ArrowLeft size={18} /> Tests</Link><button className="study-primary" onClick={restart}><RotateCcw size={18} /> Try again</button></div></section>;
   }
 
   const compactToolbar = compactTorqueLayout && <span className="study-torque-count">{position + 1}/{order.length} &middot; {score} correct</span>;
@@ -90,6 +91,7 @@ export default function MultipleChoicePractice({ questions, testNumber, course, 
     const state = answered ? index === question.correctIndex ? "correct" : index === selected ? "wrong" : "" : "";
     return <button type="button" key={index} className={`study-answer ${state}`} disabled={answered} aria-pressed={selected === index} onClick={() => chooseAnswer(index)}><span className="study-answer-letter">{letters[index]}</span>{question.optionImages?.[index] && <img className="study-answer-image" src={question.optionImages[index]} alt="" />}<span>{option}</span>{state === "correct" && <CheckCircle2 size={20} aria-label="Correct answer" />}{state === "wrong" && <XCircle size={20} aria-label="Incorrect answer" />}</button>;
   })}</div>
+    {question.referencePages?.length > 0 && <details key={question.id} className="study-page-lookup"><summary>Look up source pages</summary><StudyPageReferences pages={question.referencePages} /></details>}
     {compactTorqueLayout ? <div className="study-torque-notes-footer"><StudyNotesGuide basePath={basePath} question={question} /></div> : <StudyNotesGuide basePath={basePath} question={question} />}
     <dialog ref={feedbackRef} className="study-answer-dialog" aria-labelledby="study-answer-feedback-title" onCancel={event => event.preventDefault()}>
       {answered && <>
@@ -104,6 +106,7 @@ export default function MultipleChoicePractice({ questions, testNumber, course, 
           {question.feedbackVisual && <figure className="study-question-visual"><img src={question.feedbackVisual.src} alt={question.feedbackVisual.alt} /></figure>}
           {!correct && <div className="study-feedback-choice correct"><p>Correct answer</p><div><span className="study-answer-letter">{letters[question.correctIndex]}</span><strong>{question.options[question.correctIndex]}</strong><CheckCircle2 size={20} /></div></div>}
           <AnswerExplanation question={question} />
+          <StudyPageReferences pages={question.referencePages} />
         </div>
         <div className="study-answer-dialog-footer"><button type="button" className="study-primary" onClick={nextQuestion}>{!endless && position === order.length - 1 ? "See Results" : "Next Question"}<ChevronRight size={18} /></button></div>
       </>}

@@ -1,3 +1,5 @@
+import { boeingPages, mdPages, r44Pages, techPubCoursePages } from "./techPubModule3Pages.js";
+
 export const techPubModule3Path = "/study/publications/module-3";
 
 function diagram(name, width, height, alt) {
@@ -14,7 +16,7 @@ export const techPubModule3Diagrams = {
   trimResistance: diagram("r44-trim-resistance", 775, 183, "R44 section 14.720 strain gage bridge resistance chart. Lateral A–P and S–R and longitudinal V–N and T–U are 350 ±3 ohms. Lateral A–S, A–R, P–S and P–R and longitudinal V–T, V–U, N–T and N–U are 262 ±3 ohms."),
 };
 
-export const techPubModule3NoteSections = [
+const noteSections = [
   {
     id: "techpub3-faults",
     title: "Fault reporting, fault isolation and BITE",
@@ -145,3 +147,50 @@ export const techPubModule3NoteSections = [
     ],
   },
 ];
+
+const notePages = {
+  "FRM · Fault Reporting Manual": techPubCoursePages(10, 11),
+  "FIM · Fault Isolation Manual": techPubCoursePages(10, 23),
+  "Generator example": techPubCoursePages(22, 23, 24),
+  "WDM · Wiring Diagram Manual": techPubCoursePages(35, 44),
+  "SSM · System Schematic Manual": techPubCoursePages(8, 37),
+  "ATA wiring-diagram reference": techPubCoursePages(32),
+  "Wire gauge": techPubCoursePages(41),
+  "Equipment number": techPubCoursePages(2, 32),
+  "Normal SSM aircraft state": techPubCoursePages(57, 58),
+  "Normal SSM electrical state": techPubCoursePages(58),
+  "Data bus": techPubCoursePages(71, 72),
+  "EICAS level A": [boeingPages.eicasLevels],
+  "EICAS level B": [boeingPages.eicasLevels, boeingPages.eicasHyd],
+  "EICAS level C": [boeingPages.eicasLevels],
+  "EICAS level M": [boeingPages.eicasMaintenance],
+  "ATA 29 hydraulic fault lookup": techPubCoursePages(76),
+  "C4023 circuit breaker": [boeingPages.breakers],
+  "C4014 circuit breaker": [boeingPages.breakers],
+  "Right system heat exchanger": [boeingPages.rightExchanger],
+  "Center hydraulic system reservoir": [boeingPages.centerReservoir],
+  "Heated pitot-static troubleshooting": [mdPages.heatedPitot],
+  "Standard pitot-static troubleshooting": [mdPages.standardPitot],
+  "Vertical speed indicator": [mdPages.verticalSpeed],
+  "All position lights out": [mdPages.positionLights],
+  "One Collins intercom channel out": [mdPages.collinsTrouble],
+  "Thermocouple harness": [mdPages.thermocouple],
+  "TOT calibration procedure": [mdPages.totCalibration],
+  "TOT indicator exceedance monitoring data": [mdPages.totExceedance],
+  "Collins footswitch doubler": [mdPages.collinsInstall, mdPages.collinsDoubler],
+  "Collins footswitch cable assembly": [mdPages.collinsInstall, mdPages.collinsCable],
+  "Collins weight and balance amendment": [mdPages.collinsBalance],
+  "Fuel quantity gauge": [r44Pages.fuelGauge],
+  "Ammeter and shunt": [r44Pages.ammeter],
+  "Airspeed indicator · No indication": [r44Pages.airspeed],
+  "Starter · Low cranking speed": [r44Pages.starterSlow, r44Pages.starterCauses],
+  "Battery consumes excessive water": [r44Pages.battery],
+  "Trim controller adjustment": [r44Pages.trimAdjust, r44Pages.trimMultimeter],
+  "Bridge resistance vs insulation": [r44Pages.trimChart],
+  "Boeing 757 activity items 4–6": techPubCoursePages(76),
+};
+
+export const techPubModule3NoteSections = noteSections.map(section => ({
+  ...section,
+  items: section.items.map(([label, text]) => notePages[label] ? [label, text, undefined, undefined, notePages[label]] : [label, text]),
+}));

@@ -4,6 +4,7 @@ import { ArrowLeft, BookOpen, ChevronRight, Search, X } from "lucide-react";
 import { findNoteSections, studyNotesByModule } from "../data/courseStudyNotes";
 import QuestionDiagram from "./QuestionDiagram";
 import ResistorColourChart from "./ResistorColourChart";
+import StudyPageReferences from "./StudyPageReferences";
 import TorqueChart from "./TorqueChart";
 
 export function ModuleStudyNotesLink({ basePath }) {
@@ -36,10 +37,10 @@ function NotesContent({ notes, question, questionReferences }) {
         }
       }}>
       <summary>{section.title}</summary>
-      {(!section.questionReference || term || expandedReferences[section.id]) && <dl>{section.items.map(([label, text, image, diagram], index) => <div key={`${label}-${index}`}>
+      {(!section.questionReference || term || expandedReferences[section.id]) && <dl>{section.items.map(([label, text, image, diagram, pages], index) => <div key={`${label}-${index}`}>
         <dt>{section.id === "fluids" && /^(Blue|Red|Purple) ·/.test(label) && <span className="study-fluid-swatch" aria-hidden="true" style={{ backgroundColor: label.startsWith("Blue") ? "#3b82f6" : label.startsWith("Red") ? "#ef4444" : "#a78bfa" }} />}{label}</dt>
         {image && <img className="study-note-symbol" src={image} alt={label} />}
-        <dd>{text}</dd>
+        <dd>{text}<StudyPageReferences pages={pages} /></dd>
         {diagram && <QuestionDiagram diagram={diagram} />}
       </div>)}</dl>}
       {(section.diagramKeys ?? (section.diagramKey ? [section.diagramKey] : [])).map(key => <QuestionDiagram key={key} diagram={notes.diagrams[key]} />)}

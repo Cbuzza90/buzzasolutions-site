@@ -870,3 +870,18 @@
 .study-home-footer .study-feedback-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#2563eb;font-size:13px;font-weight:600}
 .study-app[data-theme="dark"] .study-home-footer .study-feedback-link{color:#60a5fa}
 .study-app[data-theme] .study-home-footer a.study-feedback-link{color:#fff}
+.study-page-references { display: grid; gap: 8px; padding: 0; margin: 12px 0 0; list-style: none; }
+.study-page-references > li { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 14px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 9px; }
+.study-page-reference-copy { flex: 1 1 180px; display: grid; min-width: 0; gap: 3px; color: var(--muted); font-size: 12px; line-height: 1.45; }
+.study-page-reference-copy strong { color: var(--ink); }
+.study-app[data-theme] .study-page-references a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--action-link); font-size: 13px; font-weight: 750; text-decoration: underline; text-underline-offset: 3px; }
+.study-page-references a svg { flex-shrink: 0; }
+.study-page-references .study-primary { min-height: 44px; margin: 0; padding: 8px 11px; gap: 6px; }
+.study-page-lookup { min-width: 0; margin-top: 12px; }
+.study-page-lookup summary { padding: 11px 13px; min-height: 44px; border-radius: 9px; background: var(--action-blue); color: #fff; cursor: pointer; font-size: 13px; font-weight: 750; }
+.study-page-lookup summary:focus-visible { outline: 2px solid var(--action-link); outline-offset: 2px; }
+.study-answer-dialog.study-device-pdf-dialog { height: auto; }
+.study-device-pdf-dialog p { margin-top: 8px; line-height: 1.5; overflow-wrap: anywhere; }
+.study-device-pdf-select { display: block; margin: 12px 0 5px; font-size: 13px; font-weight: 750; }
+.study-device-pdf-input { width: 100%; max-width: 100%; font-size: 12px; }
+.study-device-pdf-input::file-selector-button { min-height: 44px; margin-right: 8px; padding: 5px 10px; border: 0; border-radius: 7px; background: var(--action-blue); color: #fff; cursor: pointer; }

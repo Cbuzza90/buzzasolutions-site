@@ -95,6 +95,7 @@ export function practiceQuestionNotes(basePath) {
         referenceText(question),
         question.optionImages?.[question.correctIndex] ?? question.visual?.src ?? question.feedbackVisual?.src,
         question.diagram,
+        question.referencePages,
       ]),
     };
   });

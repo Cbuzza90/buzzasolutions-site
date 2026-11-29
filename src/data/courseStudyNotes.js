@@ -11,6 +11,7 @@ import { safetyEasyReviewNoteSections, safetyEasyReviewDiagrams } from "./safety
 import { safetyTest2ReviewNoteSections } from "./safetyTest2Review.js";
 import { techPubWorksheetNoteSections, techPubMediumNoteSections, techPubSourceLimit } from "./techPubWorksheetPractice.js";
 import { techPubModule3Diagrams, techPubModule3NoteSections, techPubModule3Path } from "./techPubModule3Notes.js";
+import { studyPageReferenceText } from "./techPubModule3Pages.js";
 import { cotterPinNoteSections, cotterPinSource } from "./cotterPinPractice.js";
 import { resistorNoteSections } from "./resistorBands.js";
 import { enginesTest3Diagrams, enginesTest3NoteSections, enginesTest3Path } from "./enginesTest3.js";
@@ -97,7 +98,7 @@ function searchWords(text) {
 const searchCache = new WeakMap();
 function sectionSearchText(section) {
   if (!searchCache.has(section)) {
-    const items = section.items.map(item => searchWords(item.slice(0, 2).join(" ")).join(" "));
+    const items = section.items.map(([label, text, , , pages]) => searchWords([label, text, ...(pages ?? []).map(studyPageReferenceText)].join(" ")).join(" "));
     const title = searchWords(section.title).join(" ");
     searchCache.set(section, { title, items, all: `${title} ${items.join(" ")}` });
   }

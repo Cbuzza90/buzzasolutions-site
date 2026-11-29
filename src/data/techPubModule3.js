@@ -2,6 +2,7 @@ import { splitQuestionBank } from "./splitQuestionBank.js";
 import { techPub3AppliedItems } from "./techPubModule3Applied.js";
 import { techPub3LookupItems } from "./techPubModule3Lookup.js";
 import { techPubModule3Diagrams, techPubModule3Path } from "./techPubModule3Notes.js";
+import { techPubReviewPages } from "./techPubModule3Pages.js";
 import { techPub3ReviewItems } from "./techPubModule3Review.js";
 
 function choiceBank(difficulty, items) {
@@ -11,7 +12,8 @@ function choiceBank(difficulty, items) {
     options,
     correctIndex: 0,
     explanation,
-    learningNotes: [["Course reference", difficulty === "easy" ? `Written review item ${id.split("-")[0]} · Part 1 PDF pp. ${source}` : source]],
+    ...(difficulty === "easy" && { learningNotes: [["Course reference", `Written review item ${id.split("-")[0]} · Part 1 PDF pp. ${source}`]] }),
+    referencePages: difficulty === "easy" ? techPubReviewPages(id) : source,
     ...(diagramKey && { diagram: techPubModule3Diagrams[diagramKey] }),
   }));
 }

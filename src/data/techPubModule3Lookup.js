@@ -1,19 +1,16 @@
-const md = (reference, pages) => `MD Helicopters CSP-HMI-3, ${reference} · Part 1 PDF ${pages}`;
-const r44 = (reference, pages) => `Robinson R44 Maintenance Manual, ${reference} · Part 2 PDF ${pages}`;
+import { mdPages, r44Pages } from "./techPubModule3Pages.js";
 
-const standardPitot = md("95-10-00, p. 207, Table 201", "p. 177");
-const verticalSpeed = md("95-10-30, p. 205, Table 201", "p. 216");
-const positionLights = md("96-40-00, p. 201, Table 201", "p. 563");
-const collinsTrouble = md("97-02-00, p. 102, Table 101", "p. 649");
-const thermocouple = md("95-30-00, p. 401", "p. 248");
-const totCalibration = md("95-30-00, p. 501, §3", "p. 257");
-const collinsInstall = md("97-02-00, pp. 901–904, Figs. 901–902", "pp. 659–662");
-const collinsBalance = md("97-02-00, p. 902, Table 901", "p. 660");
-const r44Airspeed = r44("13.400, p. 13.5, Troubleshooting Chart", "p. 480");
-const r44Starter = r44("14.410, items 6 and 4, pp. 14.7 and 14.5", "pp. 491 and 489");
-const r44Battery = r44("14.410, item 10, p. 14.7", "p. 491");
-const r44TrimAdjust = r44("14.710, pp. 14.21–14.22", "pp. 515–516");
-const r44TrimChart = r44("14.720, item 1, p. 14.22C", "p. 519");
+const standardPitot = [mdPages.standardPitot];
+const verticalSpeed = [mdPages.verticalSpeed];
+const positionLights = [mdPages.positionLights];
+const collinsTrouble = [mdPages.collinsTrouble];
+const thermocouple = [mdPages.thermocouple];
+const totCalibration = [mdPages.totCalibration];
+const collinsBalance = [mdPages.collinsBalance];
+const r44Airspeed = [r44Pages.airspeed];
+const r44Starter = [r44Pages.starterSlow, r44Pages.starterCauses];
+const r44Battery = [r44Pages.battery];
+const r44TrimChart = [r44Pages.trimChart];
 
 const readings = [
   ["lat-ap", "lateral", "A–P", "357 Ω", "347–353 Ω", "above"],
@@ -32,7 +29,7 @@ const readingChoices = {
 };
 
 export const techPub3LookupItems = [
-  ["1-heated-pitot", md("95-10-10, p. 210, Table 201", "p. 189"), "Which MD reference contains the heated pitot-static system troubleshooting table?",
+  ["1-heated-pitot", [mdPages.heatedPitot], "Which MD reference contains the heated pitot-static system troubleshooting table?",
     ["95-10-10, p. 210, Table 201", "95-10-00, p. 207, Table 201", "95-10-30, p. 205, Table 201", "95-30-00, p. 506, Table 503"],
     "Both pitot-static sections contain a Table 201. The heated-system section is 95-10-10 and its table is on printed page 210."],
   ["2-standard-pitot", standardPitot, "Which MD table contains the worksheet’s exact ‘High reading’ and ‘Erratic readings on airspeed indicator or altimeter’ rows?",
@@ -77,25 +74,25 @@ export const techPub3LookupItems = [
   ["4-calibration-tool", totCalibration, "Which special tool is listed in the MD TOT system calibration procedure?",
     ["ST1011 turbine temperature indicating system test set", "ST1008 crimping tool", "MT547-1 trim set-up box", "369A2516-197 doubler"],
     "ST1011 provides the test functions for the temperature indicating system. The manual lists ST1008 in the harness terminal maintenance procedure."],
-  ["4-tot-table", md("95-30-00, p. 506, Table 503", "p. 262"), "Which reference contains the 600N C47M TOT indicator exceedance monitoring data?",
+  ["4-tot-table", [mdPages.totExceedance], "Which reference contains the 600N C47M TOT indicator exceedance monitoring data?",
     ["95-30-00, p. 506, Table 503", "95-30-00, p. 501, §3", "95-30-00, p. 401", "95-10-30, p. 205, Table 201"],
     "Table 503 contains C47M exceedance monitoring values including indicator scale error. The model and purpose printed in the heading determine its application."],
-  ["5-doubler", collinsInstall, "Which part number identifies the MD Collins footswitch doubler?",
+  ["5-doubler", [mdPages.collinsInstall, mdPages.collinsDoubler], "Which part number identifies the MD Collins footswitch doubler?",
     ["369A2516-197", "369A4463-3", "ST1008", "ST1011"],
     "The doubler is the mounting reinforcement listed in the footswitch installation. 369A4463-3 is the nearby cable assembly entry."],
-  ["5-cable", collinsInstall, "Which part number identifies the MD Collins footswitch cable assembly?",
+  ["5-cable", [mdPages.collinsInstall, mdPages.collinsCable], "Which part number identifies the MD Collins footswitch cable assembly?",
     ["369A4463-3", "369A2516-197", "MT547-1", "ST1011"],
     "The installation links the footswitch cable assembly to 369A4463-3 and its location in Figure 901. The doubler has a separate number and figure."],
-  ["5-location", collinsInstall, "Which coordinates locate the MD Collins footswitch doubler in the installation text and Figure 902?",
+  ["5-location", [mdPages.collinsInstall, mdPages.collinsDoubler], "Which coordinates locate the MD Collins footswitch doubler in the installation text and Figure 902?",
     ["WL 15.85 and RBL 19.06", "WL 19.06 and RBL 15.85", "WL 15.85 and LBL 19.06", "WL 82.0 and RBL 19.06"],
     "WL is the waterline and RBL is the right buttock line. Their intersection identifies the point in the installation text."],
   ["5-balance", collinsBalance, "What records action follows the Collins intercom installation in the MD worksheet’s manual section?",
     ["Amend weight and balance records using Table 901 and Section 08-10", "Only add the doubler to the parts catalog", "Record a zero net change because no equipment was removed", "Use the thermocouple calibration table to update weight and balance"],
     "The installation adds weight and moment. Table 901 gives the net weight, arm and moment used to amend the records under Section 08-10."],
-  ["6-fuel-sender", r44("13.344, p. 13.4", "p. 479"), "Where does the R44 fuel quantity gauge receive its signal?",
+  ["6-fuel-sender", [r44Pages.fuelGauge], "Where does the R44 fuel quantity gauge receive its signal?",
     ["Variable-resistor-type float sender", "Shunt on the engine compartment firewall", "Temperature probe in the oil pressure screen housing", "Thermocouple in the No. 5 cylinder head"],
     "The float follows the fuel level. The sender varies resistance with float position, giving the gauge a signal that represents fuel level."],
-  ["7-ammeter", r44("13.345, p. 13.5", "p. 480"), "What does the R44 ammeter indicate, and where is the load measured?",
+  ["7-ammeter", [r44Pages.ammeter], "What does the R44 ammeter indicate, and where is the load measured?",
     ["Electrical system load, measured at a shunt", "Battery voltage, measured at the fuel float", "Alternator temperature, measured at a thermocouple", "Remaining battery capacity, measured at the oil pressure sender"],
     "The ammeter shows electrical loads measured at the shunt on the lower right side of the vertical firewall in the engine compartment."],
   ["8-airspeed-ref", r44Airspeed, "Where does the R44 manual list probable causes for no airspeed indication?",
@@ -122,10 +119,10 @@ export const techPub3LookupItems = [
   ["9-battery-check", r44Battery, "What does the R44 chart tell you to check for excessive water consumption across all cells?",
     ["Alternator control unit output voltage", "Resistance between trim connector pins A and P", "Static pressure source at the instrument", "Fuel quantity sender float position"],
     "The ACU is the charging control unit identified by the chart. Its output voltage is the specified check, with replacement if needed."],
-  ["10-trim-ref", r44TrimAdjust, "Which R44 reference begins the electric trim controller adjustment procedure?",
+  ["10-trim-ref", [r44Pages.trimAdjust], "Which R44 reference begins the electric trim controller adjustment procedure?",
     ["14.710, p. 14.21", "14.720, p. 14.22C", "14.410, p. 14.7", "13.400, p. 13.5"],
     "Section 14.710 is the adjustment procedure. The later 14.720 section provides electrical troubleshooting when adjustment uncovers a problem."],
-  ["10-trim-tool", r44TrimAdjust, "What special set-up equipment is specified for R44 trim controller adjustment?",
+  ["10-trim-tool", [r44Pages.trimAdjust, r44Pages.trimMultimeter], "What special set-up equipment is specified for R44 trim controller adjustment?",
     ["MT547-1 set-up box", "ST1008 crimping tool", "ST1011 turbine temperature test set", "C055-9 cyclic trim assembly"],
     "The MT547-1 connects to the trim controller during the adjustment. The continuation also specifies a sensitive high-impedance digital multimeter."],
   ["11-trim-chart", r44TrimChart, "Where are the R44 lateral and longitudinal strain gage bridge resistance limits published?",
