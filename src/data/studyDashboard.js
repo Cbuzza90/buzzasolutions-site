@@ -16,7 +16,7 @@ import { electricityEasyQuestions } from "./electricityEasyReview.js";
 import { electricityModule2Parts } from "./electricityModule2.js";
 import { enginesTest3EasyQuestions, enginesTest3EasyTitle, enginesTest3MediumTitle, enginesTest3Questions } from "./enginesTest3.js";
 import { enginesReviewQuestions, enginesAllNotesQuestions } from "./enginesTest2.js";
-import { humanFactorsQuestions } from "./humanFactorsPractice.js";
+import { humanFactorsQuestions, humanFactorsRefresherQuestions, humanFactorsRefresherTitle } from "./humanFactorsPractice.js";
 import safety1 from "./safety-module1-test1.json" with { type: "json" };
 import safety2 from "./safety-module1-test2.json" with { type: "json" };
 import safety3 from "./safety-module1-recall.json" with { type: "json" };
@@ -57,6 +57,7 @@ export const dashboardTests = [
   choice("electricity-easy", "Electricity", "module-1", "Review Practice · Easy", electricityEasyQuestions, "practice-2"),
   typed("electricity-word", "Electricity", "One-Word Test #1", electricityRecallQuestions, 1),
   choice("safety-human-factors", "Safety", "human-factors", "Human Factors Quiz", humanFactorsQuestions, "practice-1", "/study/safety/module-1/practice-4"),
+  choice("safety-human-factors-refresher", "Safety", "human-factors", humanFactorsRefresherTitle, humanFactorsRefresherQuestions, "practice-2"),
   choice("safety-1", "Safety", "module-1", "Practice Test #1", safety1, "practice-1"),
   choice("safety-2", "Safety", "module-1", "Practice Test #2", safety2, "practice-2"),
   choice("safety-3", "Safety", "module-1", "Practice Test #3", safety3, "practice-3"),

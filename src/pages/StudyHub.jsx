@@ -90,7 +90,7 @@ const courseModules = {
   safety: [
     { slug: "module-2", title: "Module 2", description: "WHMIS · Confined spaces · Flight line · Towing · Lockout/tagout" },
     { slug: "module-1", title: "Module 1", description: "Original mixed Safety practice" },
-    { slug: "human-factors", title: "Human Factors Quiz", description: "PEAR, Dirty Dozen & error models" },
+    { slug: "human-factors", title: "Human Factors Quiz", description: "PEAR, Dirty Dozen, sleep, fatigue & crew responsibilities" },
   ],
   structures: [{ slug: "module-2", title: "Module 2", description: "Measuring tools · Safetying, cables & hardware" }],
   systems: [
@@ -204,6 +204,7 @@ export default function StudyHub() {
         <Route path="/study/safety/module-2/notes" element={<CourseStudyNotes basePath="/study/safety/module-2" />} />
         <Route path="/study/safety/module-2/:testSlug" element={<SafetyModule2Practice />} />
         <Route path="/study/safety/human-factors/practice-1" element={<HumanFactorsPractice />} />
+        <Route path="/study/safety/human-factors/practice-2" element={<HumanFactorsPractice refresher />} />
         <Route path="/study/safety/module-1/practice-3" element={<SafetyPractice key="practice-3" testNumber={3} />} />
         <Route path="/study/safety/module-1/recall" element={<Navigate to="/study/safety/module-1/practice-3" replace />} />
         <Route path="/study/structures/module-2/hardware-sizing-notes" element={<CourseStudyNotes basePath="/study/structures/module-2" notesOverride={structuresSizingGuide} title="Diameter & Length Guide" />} />

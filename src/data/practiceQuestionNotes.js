@@ -25,7 +25,7 @@ import { systemsMixedQuestions } from "./systemsMixedTest.js";
 import { systemsModule2Easy, systemsModule2Medium, systemsModule2Hard } from "./systemsModule2.js";
 import { systemsModule3Families } from "./systemsModule3.js";
 import { systemsModule3Path } from "./systemsModule3Notes.js";
-import { humanFactorsQuestions } from "./humanFactorsPractice.js";
+import { humanFactorsQuestions, humanFactorsRefresherQuestions, humanFactorsRefresherTitle } from "./humanFactorsPractice.js";
 import safety1 from "./safety-module1-test1.json" with { type: "json" };
 import safety2 from "./safety-module1-test2.json" with { type: "json" };
 import safety3 from "./safety-module1-recall.json" with { type: "json" };
@@ -48,7 +48,7 @@ export const practiceBanksByModule = {
   "/study/engines/module-2": [enginesReviewQuestions, enginesLectureQuestions],
   "/study/aerodynamics/module-2": [aerodynamicsReviewQuestions, aerodynamicsChoiceQuestions, aerodynamicsRecallQuestions],
   [aerodynamicsModule3Path]: aerodynamicsModule3Families.map(family => family.questions),
-  "/study/safety/human-factors": [humanFactorsQuestions],
+  "/study/safety/human-factors": [humanFactorsQuestions, humanFactorsRefresherQuestions],
   "/study/safety/module-1": [safety1, safety2, safety3],
   "/study/electricity/module-1": [electricitySource, electricityEasyQuestions, electricityRecallQuestions],
   "/study/systems/module-1": [systemsHydraulicsQuestions, systemsMixedQuestions, systemsRecallQuestions, systemsAppliedRecallQuestions],
@@ -78,13 +78,14 @@ export function practiceQuestionNotes(basePath) {
   return (practiceBanksByModule[basePath] ?? []).map((questions, index) => {
     const enginesTitle = basePath === enginesTest3Path && (questions === enginesTest3EasyQuestions ? enginesTest3EasyTitle : enginesTest3MediumTitle);
     const moduleTitle = namedModuleFamilies[basePath]?.find(family => family.questions === questions)?.title;
-    const title = moduleTitle || enginesTitle || (questions === electricityBoldQuestions ? "Bold-Text Review" : structuresHardwareQuizParts.find(part => part.questions === questions)?.title ?? (questions === mathTest2Questions ? "Math Test 2 · 30-question practice" : questions === mathTest2ExtendedQuestions ? "Math Test 2 · Extended practice" : questions === mathTest2GroupedQuestions ? "Math Test 2 · Five of each type" : questions === systemsModule2Easy ? "Systems Test 2 · Easy Review" : questions === systemsModule2Medium ? "Systems Hydraulic Components · Medium" : questions === systemsModule2Hard ? "Systems Component Recall · Hard" : questions === safetyTest2ReviewQuestions ? "Safety Test 2 Review" : questions === techPubWorksheetQuestions ? "Test 2 Worksheet Practice" : questions[0]?.answer ? `One-Word Test #${++typedNumber}` : `Practice Test #${++choiceNumber}`));
+    const title = questions === humanFactorsRefresherQuestions ? humanFactorsRefresherTitle : moduleTitle || enginesTitle || (questions === electricityBoldQuestions ? "Bold-Text Review" : structuresHardwareQuizParts.find(part => part.questions === questions)?.title ?? (questions === mathTest2Questions ? "Math Test 2 · 30-question practice" : questions === mathTest2ExtendedQuestions ? "Math Test 2 · Extended practice" : questions === mathTest2GroupedQuestions ? "Math Test 2 · Five of each type" : questions === systemsModule2Easy ? "Systems Test 2 · Easy Review" : questions === systemsModule2Medium ? "Systems Hydraulic Components · Medium" : questions === systemsModule2Hard ? "Systems Component Recall · Hard" : questions === safetyTest2ReviewQuestions ? "Safety Test 2 Review" : questions === techPubWorksheetQuestions ? "Test 2 Worksheet Practice" : questions[0]?.answer ? `One-Word Test #${++typedNumber}` : `Practice Test #${++choiceNumber}`));
     return {
       id: `practice-reference-${index + 1}`,
       title: `${questions === enginesReviewQuestions ? "Engines Review Questions" : questions === enginesLectureQuestions ? "Engines Lecture Practice" : questions === aerodynamicsReviewQuestions ? "Aerodynamics Review & Practice Quiz" : questions === aerodynamicsChoiceQuestions ? "Aerodynamics Notes Practice" : questions === aerodynamicsRecallQuestions ? "Aerodynamics One-Word Recall" : questions === ataCodeQuestions ? "ATA Review Chapters" : questions === techPubMediumQuestions ? "Tech Pub Project & Worksheet Practice" : questions === cotterPinQuestions ? "Cotter-Pin Diameter & Length" : questions === torquePracticeQuestions ? "Torque practice" : questions === structuresPostedQuestions ? "Posted Quiz Practice" : questions === measuringToolsQuestions ? "Measuring Tools" : questions === electricityEasyQuestions ? "Easy Review" : questions === humanFactorsQuestions ? "Human Factors" : title} · Question reference`,
       questionReference: true,
       items: questions.filter(question => {
         if (questions === enginesTest3Questions) return !question.appendedToBank;
+        if (questions === humanFactorsQuestions && humanFactorsRefresherQuestions.includes(question)) return false;
         if (basePath !== "/study/aerodynamics/module-2") return true;
         const key = JSON.stringify([question.prompt, question.explanation, question.answer ?? question.options[question.correctIndex]]);
         if (seenAerodynamicsReferences.has(key)) return false;
