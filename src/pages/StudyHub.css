@@ -881,8 +881,3 @@
 .study-page-lookup { min-width: 0; margin-top: 12px; }
 .study-page-lookup summary { padding: 11px 13px; min-height: 44px; border-radius: 9px; background: var(--action-blue); color: #fff; cursor: pointer; font-size: 13px; font-weight: 750; }
 .study-page-lookup summary:focus-visible { outline: 2px solid var(--action-link); outline-offset: 2px; }
-.study-answer-dialog.study-device-pdf-dialog { height: auto; }
-.study-device-pdf-dialog p { margin-top: 8px; line-height: 1.5; overflow-wrap: anywhere; }
-.study-device-pdf-select { display: block; margin: 12px 0 5px; font-size: 13px; font-weight: 750; }
-.study-device-pdf-input { width: 100%; max-width: 100%; font-size: 12px; }
-.study-device-pdf-input::file-selector-button { min-height: 44px; margin-right: 8px; padding: 5px 10px; border: 0; border-radius: 7px; background: var(--action-blue); color: #fff; cursor: pointer; }

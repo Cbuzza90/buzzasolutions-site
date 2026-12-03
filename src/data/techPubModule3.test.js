@@ -1,11 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { createHash } from "node:crypto";
-import { PDFDocument } from "pdf-lib";
+import { readFileSync, readdirSync } from "node:fs";
 import { techPubModule3Families, techPubModule3Parts } from "./techPubModule3.js";
 import { techPubModule3Path } from "./techPubModule3Notes.js";
 import { findNoteSections, studyNotesByModule } from "./courseStudyNotes.js";
-import { extractReferencePdf, selectReferencePdf, selectedReferencePdf } from "./deviceReferencePdf.js";
 import { dashboardTests } from "./studyDashboard.js";
 import { nextCourseTest, upcomingTests } from "./studySchedule.js";
 
@@ -38,9 +36,8 @@ test("each Tech Pubs Test 3 question has clickable sources and the manual pages 
     assert.ok(notes.some(([label, , , , pages]) => label === question.prompt && pages === question.referencePages));
     for (const page of question.referencePages) {
       assert.ok(page.document && page.topic && page.locator && page.linkLabel, question.id);
-      if (page.sourceFile) {
-        assert.match(page.sourceFile.filename, /^AMEM10033_Test3_Part[12].*\.pdf$/);
-        assert.match(page.sourceFile.sha256, /^[a-f0-9]{64}$/);
+      if (page.preview) {
+        assert.match(page.preview.src, new RegExp(`/page-previews/part-[12]-p${page.pdfPage}\\.webp$`));
         assert.ok(Number.isInteger(page.pdfPage) && page.pdfPage > 0);
         assert.equal(page.href, undefined);
       } else {
@@ -59,18 +56,16 @@ test("each Tech Pubs Test 3 question has clickable sources and the manual pages 
   assert.deepEqual(doors.map(({ pdfPage, excerpt }) => [pdfPage, excerpt]), [[57, "Doors and gear doors closed"]]);
 });
 
-test("device lookup validates the course file and extracts only the requested page", async () => {
-  const original = await PDFDocument.create();
-  original.addPage([100, 200]);
-  original.addPage([300, 400]);
-  const originalBytes = await original.save();
-  const sourceFile = { sha256: createHash("sha256").update(originalBytes).digest("hex") };
-  const file = new Blob([originalBytes], { type: "application/pdf" });
-  await assert.rejects(selectReferencePdf(new Blob(["Different file"]), sourceFile), /Choose the original course PDF/);
-  assert.equal(selectedReferencePdf(sourceFile), undefined);
-  const chosen = await selectReferencePdf(file, sourceFile);
-  assert.equal(selectedReferencePdf(sourceFile), chosen);
-  const page = await PDFDocument.load(await extractReferencePdf(chosen, { pdfPage: 2, document: "Course manual", locator: "Printed page 2" }));
-  assert.equal(page.getPageCount(), 1);
-  assert.deepEqual(page.getPage(0).getSize(), { width: 300, height: 400 });
+test("Tech Pubs lookup previews cover the pages used by the questions and study notes", () => {
+  const sections = studyNotesByModule[techPubModule3Path].sections;
+  const questionPages = techPubModule3Families.flatMap(family => family.questions.flatMap(question => question.referencePages));
+  const notePages = sections.flatMap(section => section.items.flatMap(item => item[4] ?? []));
+  const previews = new Map([...questionPages, ...notePages].filter(page => page.preview).map(page => [page.preview.src, page.preview]));
+  for (const [path, preview] of previews) {
+    const bytes = readFileSync(new URL(`../../public${path}`, import.meta.url));
+    assert.equal(bytes.toString("ascii", 8, 12), "WEBP", path);
+    assert.ok(preview.alt && preview.crop.width > 0 && preview.crop.height > 0, path);
+  }
+  const directory = new URL("../../public/publications/module-3/page-previews/", import.meta.url);
+  assert.deepEqual(readdirSync(directory).sort(), [...previews.keys()].map(path => path.split("/").at(-1)).sort());
 });

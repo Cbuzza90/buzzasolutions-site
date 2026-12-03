@@ -16,11 +16,10 @@ function DiagramImage({ diagram }) {
   </div>;
 }
 
-export default function QuestionDiagram({ diagram }) {
+export function DiagramDialog({ diagram, title, description, closeLabel, onClose }) {
   const dialogRef = useRef(null);
   const scrollRef = useRef(null);
   const titleId = useId();
-  const [expanded, setExpanded] = useState(false);
   const [zoomLevel, setZoomLevel] = useState(0);
   const { crop } = diagram;
   const nativeWidth = diagram.lineBand ? crop.width * 4 : crop.width;
@@ -32,18 +31,18 @@ export default function QuestionDiagram({ diagram }) {
   }
 
   useEffect(() => {
-    if (!expanded) return;
     const dialog = dialogRef.current;
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     dialog.showModal();
     return () => { dialog.close(); document.body.style.overflow = previous; };
-  }, [expanded]);
-  return <figure className="study-question-diagram" style={{ "--diagram-aspect": nativeWidth / crop.height, "--diagram-native-width": `${nativeWidth}px` }}>
-    <button type="button" className="study-diagram-open" aria-label="Enlarge question diagram" aria-haspopup="dialog" aria-expanded={expanded} onClick={() => { fitImage(); setExpanded(true); }}><DiagramImage diagram={diagram} /><span><Expand size={15} /> Tap to enlarge</span></button>
-    <dialog ref={dialogRef} className="study-diagram-dialog" aria-labelledby={titleId} onClose={() => setExpanded(false)}>
-      <h2 id={titleId}>{diagram.lineBand ? "Aircraft line marking" : "Question diagram"}</h2>
-      <p>{diagram.lineBand ? "Compare the colour and pattern. Zoom and scroll for details." : "Zoom in and scroll to read small labels."}</p>
+  }, []);
+  return <dialog ref={dialogRef} className="study-diagram-dialog" aria-labelledby={titleId}
+      style={{ "--diagram-aspect": nativeWidth / crop.height, "--diagram-native-width": `${nativeWidth}px` }}
+      onCancel={event => { event.stopPropagation(); event.preventDefault(); onClose(); }}
+      onClose={event => event.stopPropagation()}>
+      <h2 id={titleId}>{title}</h2>
+      <p>{description}</p>
       <div className="study-diagram-toolbar">
         <button type="button" className="study-primary" aria-label="Zoom out" title="Zoom out" disabled={zoomLevel === 0} onClick={() => setZoomLevel(zoomLevel - 1)}><ZoomOut size={18} aria-hidden="true" /></button>
         <output aria-label="Diagram zoom">{zoom * 100}%</output>
@@ -53,7 +52,18 @@ export default function QuestionDiagram({ diagram }) {
       <div ref={scrollRef} className="study-diagram-scroll" role="region" aria-label="Diagram image" tabIndex={zoomLevel > 0 ? 0 : undefined}>
         <div className="study-diagram-enlarged" style={{ "--diagram-zoom": zoom }}><DiagramImage diagram={diagram} /></div>
       </div>
-      <div className="study-diagram-footer"><button type="button" className="study-primary" onClick={() => dialogRef.current?.close()}><X size={18} /> Close diagram</button></div>
-    </dialog>
+      <div className="study-diagram-footer"><button type="button" className="study-primary" onClick={onClose}><X size={18} /> {closeLabel}</button></div>
+    </dialog>;
+}
+
+export default function QuestionDiagram({ diagram }) {
+  const [expanded, setExpanded] = useState(false);
+  const aspect = diagram.crop.width * (diagram.lineBand ? 4 : 1) / diagram.crop.height;
+  return <figure className="study-question-diagram" style={{ "--diagram-aspect": aspect }}>
+    <button type="button" className="study-diagram-open" aria-label="Enlarge question diagram" aria-haspopup="dialog" aria-expanded={expanded} onClick={() => setExpanded(true)}><DiagramImage diagram={diagram} /><span><Expand size={15} /> Tap to enlarge</span></button>
+    {expanded && <DiagramDialog diagram={diagram}
+      title={diagram.lineBand ? "Aircraft line marking" : "Question diagram"}
+      description={diagram.lineBand ? "Compare the colour and pattern. Zoom and scroll for details." : "Zoom in and scroll to read small labels."}
+      closeLabel="Close diagram" onClose={() => setExpanded(false)} />}
   </figure>;
 }

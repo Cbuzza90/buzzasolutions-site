@@ -1,20 +1,23 @@
+import previewSizes from "./techPubModule3PreviewSizes.json" with { type: "json" };
+
 const boeingFimUrl = "https://electronicsandbooks.com/edt/manual/Hardware/B/Boeing/757/757_GUI_FIM_D633N632_TD/PDF/FM___061.PDF";
 const boeingHydraulicsUrl = "https://electronicsandbooks.com/edt/manual/Hardware/B/Boeing/757/757_GUI_AMM_D633N132_TD/PDF/29___060.pdf";
 
-const coursePdfs = {
-  1: { filename: "AMEM10033_Test3_Part1_Study_Package.pdf", sha256: "6c5bfb841e11755579d2b15e070ab59fb79d643fe121e29aa232dbd2165c9eec" },
-  2: { filename: "AMEM10033_Test3_Part2_Robinson_R44_Manual.pdf", sha256: "0ec5135c94d8d76deaa95a59e251e5dce8b194474cc3dcf5e34830f05af9db95" },
-};
-
 function packagePage(part, pdfPage, document, section, printedPage, topic) {
+  const [width, height] = previewSizes[`${part}-${pdfPage}`];
+  const locator = printedPage ? `${section} · printed p. ${printedPage}` : `Part ${part} PDF p. ${pdfPage}`;
   return {
     document,
-    locator: printedPage ? `${section} · printed p. ${printedPage}` : `Part 1 PDF p. ${pdfPage}`,
+    locator,
     linkLabel: printedPage ? `Open page ${printedPage}` : `Open PDF page ${pdfPage}`,
     topic,
     pdfLabel: printedPage ? `Part ${part} PDF p. ${pdfPage}` : undefined,
-    sourceFile: coursePdfs[part],
     pdfPage,
+    preview: {
+      src: `/publications/module-3/page-previews/part-${part}-p${pdfPage}.webp`,
+      alt: `${topic} · ${document} · ${locator}`,
+      crop: { x: 0, y: 0, width, height, imageWidth: width, imageHeight: height },
+    },
   };
 }
 
@@ -109,13 +112,12 @@ const lectureTopics = {
   76: "Boeing 757 worksheet scenarios",
 };
 
-const coursePages = Object.fromEntries(Object.entries(lectureTopics).map(([number, title]) => {
-  const pdfPage = Number(number);
-  return [pdfPage, packagePage(1, pdfPage, "AMEM 10033 Test 3 Study Package", undefined, undefined, title)];
-}));
+function coursePage(pdfPage) {
+  return packagePage(1, pdfPage, "AMEM 10033 Test 3 Study Package", undefined, undefined, lectureTopics[pdfPage]);
+}
 
 export function techPubCoursePages(...pages) {
-  return pages.map(number => coursePages[number]);
+  return pages.map(coursePage);
 }
 
 const reviewPagesByItem = {
@@ -141,7 +143,7 @@ export function techPubReviewPages(id) {
   const configuration = ssmConfigurationSources[id];
   if (configuration) {
     const [pdfPage, excerpt] = configuration;
-    return [{ ...coursePages[pdfPage], excerpt }];
+    return [{ ...coursePage(pdfPage), excerpt }];
   }
   return techPubCoursePages(...(reviewPagesByItem[id] ?? reviewPagesByItem[id.split("-")[0]]));
 }
