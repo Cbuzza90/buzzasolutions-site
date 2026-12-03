@@ -119,7 +119,7 @@ export function techPubCoursePages(...pages) {
 }
 
 const reviewPagesByItem = {
-  1: [41], 2: [10], 3: [32], 4: [57, 58], 5: [21], 6: [19], 7: [9], 8: [2, 32],
+  1: [41], 2: [10], 3: [32], 5: [21], 6: [19], 7: [9], 8: [2, 32],
   9: [32], 10: [35], 11: [35], 12: [37], 13: [44], 14: [46, 49, 52], 15: [66], 16: [64],
   17: [71, 72], 18: [10, 11], 19: [13], 20: [15], 21: [46], 22: [52], 23: [55], 24: [65],
   "7-ssm": [8, 31], "7-wdm": [8], "7-fim": [8], "7-frm": [8], "7-awl": [8], "7-asm": [44],
@@ -127,7 +127,22 @@ const reviewPagesByItem = {
   "20-pilot": [16], "20-cabin": [17], "20-ground": [18], "20-maintenance": [19],
 };
 
+const ssmConfigurationSources = {
+  "4-engines": [57, "Engines shut down, thrust reversers locked and closed"],
+  "4-flight-controls": [57, "Flaps, slats and speed brakes retracted"],
+  "4-reversers": [57, "Engines shut down, thrust reversers locked and closed"],
+  "4-doors": [57, "Doors and gear doors closed"],
+  "4-brake": [58, "Parking brake applied"],
+  "4-electrical": [58, "Aircraft electrical network de-energized"],
+  "4-switches": [58, "All controls in normal, AUTO or OFF position."],
+};
+
 export function techPubReviewPages(id) {
+  const configuration = ssmConfigurationSources[id];
+  if (configuration) {
+    const [pdfPage, excerpt] = configuration;
+    return [{ ...coursePages[pdfPage], excerpt }];
+  }
   return techPubCoursePages(...(reviewPagesByItem[id] ?? reviewPagesByItem[id.split("-")[0]]));
 }
 

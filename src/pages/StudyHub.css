@@ -874,6 +874,7 @@
 .study-page-references > li { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 14px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 9px; }
 .study-page-reference-copy { flex: 1 1 180px; display: grid; min-width: 0; gap: 3px; color: var(--muted); font-size: 12px; line-height: 1.45; }
 .study-page-reference-copy strong { color: var(--ink); }
+.study-page-reference-excerpt { margin: 4px 0 2px; padding-inline-start: 9px; border-inline-start: 2px solid var(--action-link); color: var(--ink); font-size: 14px; }
 .study-app[data-theme] .study-page-references a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--action-link); font-size: 13px; font-weight: 750; text-decoration: underline; text-underline-offset: 3px; }
 .study-page-references a svg { flex-shrink: 0; }
 .study-page-references .study-primary { min-height: 44px; margin: 0; padding: 8px 11px; gap: 6px; }

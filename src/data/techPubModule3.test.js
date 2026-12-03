@@ -55,6 +55,8 @@ test("each Tech Pubs Test 3 question has clickable sources and the manual pages 
   assert.equal(trim.pdfPage, 519);
   const starter = questions.find(question => question.id === "techpub3-hard-8-starter-ref").referencePages;
   assert.deepEqual(starter.map(page => page.pdfPage), [491, 489]);
+  const doors = questions.find(question => question.id === "techpub3-easy-4-doors").referencePages;
+  assert.deepEqual(doors.map(({ pdfPage, excerpt }) => [pdfPage, excerpt]), [[57, "Doors and gear doors closed"]]);
 });
 
 test("device lookup validates the course file and extracts only the requested page", async () => {

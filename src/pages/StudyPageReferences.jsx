@@ -76,6 +76,7 @@ export default function StudyPageReferences({ pages }) {
         <strong>{page.topic}</strong>
         <span>{page.document} · {page.locator}</span>
         {page.pdfLabel && <span>{page.pdfLabel} in the full package</span>}
+        {page.excerpt && <blockquote className="study-page-reference-excerpt">“{page.excerpt}”</blockquote>}
         {page.findText && <span>In the Boeing PDF, search for “{page.findText}” and check the printed page.</span>}
       </div>
       {page.sourceFile ? <button type="button" className="study-primary" aria-haspopup="dialog" aria-label={`${page.linkLabel} · ${page.topic}`} onClick={() => setSelectedPage(page)}>
