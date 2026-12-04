@@ -86,7 +86,7 @@ const noteSections = [
       ["ATA 29 hydraulic fault lookup", "Start with the hydraulic chapter and match the reporter and full symptom pattern to the applicable fault reporting index. PTU means power transfer unit. Part 1 PDF p. 76."],
       ["C4023 circuit breaker", "Published example: panel P11, position 11D28. Select the exact equipment ID in the Boeing 757 AMM D633N132 component index, 29-11-00, Figure 101 sheet 1, p. 101."],
       ["C4014 circuit breaker", "Published example: panel P11, position 11K24. Boeing 757 AMM D633N132, 29-11-00, Figure 101 sheet 1, p. 101."],
-      ["Right system heat exchanger", "Published example: 641BB. The left system uses 541BB. Boeing 757 AMM D633N132, 29-11-26, p. 404."],
+      ["Right system heat exchanger", "Published example: 641BB. The left system uses 541BB. Boeing 757 AMM D633N132, 29-11-26, Access, p. 401."],
       ["Center hydraulic system reservoir", "Published example: 197KL, zone 197. Boeing 757 AMM D633N132, 29-11-21, p. 401."],
     ],
   },

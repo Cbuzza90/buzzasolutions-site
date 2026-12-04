@@ -41,8 +41,10 @@ test("each Tech Pubs Test 3 question has clickable sources and the manual pages 
         assert.ok(Number.isInteger(page.pdfPage) && page.pdfPage > 0);
         assert.equal(page.href, undefined);
       } else {
-        assert.equal(new URL(page.href).protocol, "https:");
-        assert.ok(page.findText && page.locator.includes("printed p."));
+        assert.match(page.href, /^\/publications\/module-3\/boeing-study\/[a-z-]+\.pdf$/);
+        assert.ok(page.summary && page.locator.includes("printed p."));
+        const pdf = readFileSync(new URL(`../../public${page.href}`, import.meta.url));
+        assert.equal(pdf.toString("ascii", 0, 5), "%PDF-");
       }
     }
   }
@@ -54,6 +56,9 @@ test("each Tech Pubs Test 3 question has clickable sources and the manual pages 
   assert.deepEqual(starter.map(page => page.pdfPage), [491, 489]);
   const doors = questions.find(question => question.id === "techpub3-easy-4-doors").referencePages;
   assert.deepEqual(doors.map(({ pdfPage, excerpt }) => [pdfPage, excerpt]), [[57, "Doors and gear doors closed"]]);
+  const centerPressure = questions.find(question => question.id === "techpub3-medium-eicas-hyd").referencePages[0];
+  assert.match(centerPressure.href, /\/eicas-hydraulic-pressure\.pdf$/);
+  assert.equal(centerPressure.locator, "EICAS Message List · printed p. 9");
 });
 
 test("Tech Pubs lookup previews cover the pages used by the questions and study notes", () => {

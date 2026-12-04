@@ -1,8 +1,5 @@
 import previewSizes from "./techPubModule3PreviewSizes.json" with { type: "json" };
 
-const boeingFimUrl = "https://electronicsandbooks.com/edt/manual/Hardware/B/Boeing/757/757_GUI_FIM_D633N632_TD/PDF/FM___061.PDF";
-const boeingHydraulicsUrl = "https://electronicsandbooks.com/edt/manual/Hardware/B/Boeing/757/757_GUI_AMM_D633N132_TD/PDF/29___060.pdf";
-
 function packagePage(part, pdfPage, document, section, printedPage, topic) {
   const [width, height] = previewSizes[`${part}-${pdfPage}`];
   const locator = printedPage ? `${section} · printed p. ${printedPage}` : `Part ${part} PDF p. ${pdfPage}`;
@@ -51,24 +48,33 @@ export const r44Pages = {
   trimChart: r44("14.720 · Item 1", "14.22C", 519, "Trim strain gage bridge resistance chart"),
 };
 
-function externalPage(url, document, section, printedPage, topic, findText) {
+function boeingStudyPage(file, document, section, printedPage, topic, summary) {
   return {
     document,
     locator: `${section} · printed p. ${printedPage}`,
-    linkLabel: "Open Boeing PDF",
+    linkLabel: "Open study PDF",
     topic,
-    href: `${url}#search=${encodeURIComponent(`"${findText}"`)}`,
-    findText,
+    href: `/publications/module-3/boeing-study/${file}.pdf`,
+    summary,
   };
 }
 
+const boeingFim = "Boeing 757 FIM D633N632";
+const boeingAmm = "Boeing 757 AMM D633N132";
+
 export const boeingPages = {
-  eicasLevels: externalPage(boeingFimUrl, "Boeing 757 FIM D633N632", "EICAS Message List", "1", "EICAS message levels A, B and C", "Level A (Warning)"),
-  eicasMaintenance: externalPage(boeingFimUrl, "Boeing 757 FIM D633N632", "EICAS Message List", "2", "EICAS maintenance message level M", "Level M (maintenance)"),
-  eicasHyd: externalPage(boeingFimUrl, "Boeing 757 FIM D633N632", "EICAS Message List", "9", "Center hydraulic pressure message", "C HYD SYS PRESS"),
-  breakers: externalPage(boeingHydraulicsUrl, "Boeing 757 FIM / AMM Chapter 29", "29-11-00 · Figure 101, sheet 1", "101", "Hydraulic circuit breaker component index", "C4023"),
-  rightExchanger: externalPage(boeingHydraulicsUrl, "Boeing 757 AMM D633N132", "29-11-26", "404", "Right hydraulic heat exchanger access panel", "641BB"),
-  centerReservoir: externalPage(boeingHydraulicsUrl, "Boeing 757 AMM D633N132", "29-11-21", "401", "Center hydraulic reservoir access panel", "197KL"),
+  eicasLevels: boeingStudyPage("eicas-levels", boeingFim, "EICAS Message List", "1", "EICAS message levels A, B and C",
+    "A is warning, B is caution, and C is advisory."),
+  eicasMaintenance: boeingStudyPage("eicas-maintenance", boeingFim, "EICAS Message List", "2", "EICAS maintenance message level M",
+    "M is the maintenance level. Look for it on the maintenance display’s ECS/MSG page."),
+  eicasHyd: boeingStudyPage("eicas-hydraulic-pressure", boeingFim, "EICAS Message List", "9", "Center hydraulic pressure message",
+    "C HYD SYS PRESS indicates low center hydraulic system pressure. It is a level B caution under ATA 29."),
+  breakers: boeingStudyPage("hydraulic-breakers", boeingAmm, "29-11-00 · Figure 101, sheet 1", "101", "Hydraulic circuit breaker component index",
+    "On panel P11, C4023 is at 11D28 and C4014 is at 11K24."),
+  rightExchanger: boeingStudyPage("heat-exchanger-access", boeingAmm, "29-11-26 · Access", "401", "Right hydraulic heat exchanger access panel",
+    "The right main tank access panel is 641BB. The left main tank access panel is 541BB."),
+  centerReservoir: boeingStudyPage("reservoir-access", boeingAmm, "29-11-21 · Access", "401", "Center hydraulic system reservoir",
+    "The access panel for the central hydraulic service center in zone 197 is 197KL."),
 };
 
 const lectureTopics = {
@@ -149,5 +155,5 @@ export function techPubReviewPages(id) {
 }
 
 export function studyPageReferenceText(page) {
-  return [page.document, page.locator, page.pdfLabel, page.topic].filter(Boolean).join(" · ");
+  return [page.document, page.locator, page.pdfLabel, page.topic, page.summary].filter(Boolean).join(" · ");
 }

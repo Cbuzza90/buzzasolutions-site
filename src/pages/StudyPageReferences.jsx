@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ExternalLink, FileText } from "lucide-react";
+import { FileText } from "lucide-react";
 import { DiagramDialog } from "./QuestionDiagram";
 
 export default function StudyPageReferences({ pages }) {
@@ -12,12 +12,12 @@ export default function StudyPageReferences({ pages }) {
         <span>{page.document} · {page.locator}</span>
         {page.pdfLabel && <span>{page.pdfLabel} in the full package</span>}
         {page.excerpt && <blockquote className="study-page-reference-excerpt">“{page.excerpt}”</blockquote>}
-        {page.findText && <span>In the Boeing PDF, search for “{page.findText}” and check the printed page.</span>}
+        {page.summary && <span className="study-page-reference-summary">{page.summary}</span>}
       </div>
       {page.preview ? <button type="button" className="study-primary" aria-haspopup="dialog" aria-label={`${page.linkLabel} · ${page.topic}`} onClick={() => setSelectedPage(page)}>
         {page.linkLabel} <FileText size={15} aria-hidden="true" />
       </button> : <a href={page.href} target="_blank" rel="noreferrer" aria-label={`${page.linkLabel} · ${page.topic} (new tab)`}>
-        {page.linkLabel} <ExternalLink size={15} aria-hidden="true" />
+        {page.linkLabel} <FileText size={15} aria-hidden="true" />
       </a>}
     </li>)}
   </ul>{selectedPage && <DiagramDialog diagram={selectedPage.preview} title={selectedPage.topic}
