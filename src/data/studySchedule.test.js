@@ -148,11 +148,11 @@ test("current testing material follows the confirmed schedule and its Toronto ex
     assert.equal(current.moduleSlug, moduleSlug);
     assert.equal(current.date, date);
     assert.equal(currentTestingMaterial(course, new Date(end.getTime() - 1)).moduleSlug, moduleSlug);
-    assert.equal(currentTestingMaterial(course, end)?.moduleSlug ?? null, course === "aerodynamics" ? "module-4" : null);
+    assert.equal(currentTestingMaterial(course, end)?.moduleSlug ?? null, ["aerodynamics","engines"].includes(course) ? "module-4" : null);
   }
   assert.equal(currentTestingMaterial("publications", "2026-11-05").moduleSlug, "module-2");
   assert.equal(currentTestingMaterial("aerodynamics", "2026-11-05"), null);
-  assert.equal(currentTestingMaterial("engines", "2027-01-17"), null);
+  assert.equal(currentTestingMaterial("engines", "2027-01-17").moduleSlug, "module-4");
 });
 
 test("Safety human factors quiz has 17 questions and expires after October 21", () => {

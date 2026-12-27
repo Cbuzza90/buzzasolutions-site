@@ -12,6 +12,7 @@ import { techPubModule3Parts } from "./techPubModule3.js";
 import { aerodynamicsTestParts } from "./aerodynamicsTestParts.js";
 import { aerodynamicsModule3Parts } from "./aerodynamicsModule3.js";
 import { aero4QuizBank, aero4Choice, aero4Typed } from "./aerodynamicsModule4.js";
+import { engines4Review, engines4Medium, engines4Hard, engines4ReviewTitle, engines4MediumTitle, engines4HardTitle } from "./enginesTest4.js";
 import electricity from "./electricity-module1-test1.json" with { type: "json" };
 import { electricityEasyQuestions } from "./electricityEasyReview.js";
 import { electricityModule2Parts } from "./electricityModule2.js";
@@ -49,6 +50,9 @@ export const dashboardTests = [
   { ...choice("ata-codes", "Publications", "module-2", "ATA Review Chapters", ataCodeQuestions, "ata-codes", ataProgressKey), course:"Technical Publications" },
   ...techPubModule3Parts,
   choice("engines-test-3-easy", "Engines", "module-3", enginesTest3EasyTitle, enginesTest3EasyQuestions, "practice-2"),
+  choice("engines-test-4-review", "Engines", "module-4", engines4ReviewTitle, engines4Review, "practice-1"),
+  choice("engines-test-4-medium", "Engines", "module-4", engines4MediumTitle, engines4Medium, "practice-2"),
+  {...choice("engines-test-4-hard", "Engines", "module-4", engines4HardTitle, engines4Hard, "one-word-1"),kind:"typed"},
   choice("engines-test-3", "Engines", "module-3", enginesTest3MediumTitle, enginesTest3Questions, "practice-1"),
   choice("engines-review", "Engines", "module-2", "Review Questions", enginesReviewQuestions, "practice-1"),
   choice("engines-notes", "Engines", "module-2", "Notes & Review Practice", enginesAllNotesQuestions, "practice-2"),
