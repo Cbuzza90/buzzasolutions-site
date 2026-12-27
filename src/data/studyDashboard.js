@@ -11,6 +11,7 @@ import { techPubWorksheetQuestions, techPubMediumQuestions, techPubMediumProgres
 import { techPubModule3Parts } from "./techPubModule3.js";
 import { aerodynamicsTestParts } from "./aerodynamicsTestParts.js";
 import { aerodynamicsModule3Parts } from "./aerodynamicsModule3.js";
+import { aero4QuizBank, aero4Choice, aero4Typed } from "./aerodynamicsModule4.js";
 import electricity from "./electricity-module1-test1.json" with { type: "json" };
 import { electricityEasyQuestions } from "./electricityEasyReview.js";
 import { electricityModule2Parts } from "./electricityModule2.js";
@@ -53,6 +54,9 @@ export const dashboardTests = [
   choice("engines-notes", "Engines", "module-2", "Notes & Review Practice", enginesAllNotesQuestions, "practice-2"),
   ...aerodynamicsTestParts,
   ...aerodynamicsModule3Parts,
+  choice("aerodynamics-module4-original","Aerodynamics","module-4","Weight & Balance — Original Practice Quiz",aero4QuizBank,"practice-1"),
+  choice("aerodynamics-module4-medium","Aerodynamics","module-4","Weight & Balance — Medium",aero4Choice,"practice-2"),
+  {...choice("aerodynamics-module4-hard","Aerodynamics","module-4","Weight & Balance — Hard",aero4Typed,"one-word-1"),kind:"typed"},
   choice("electricity-choice", "Electricity", "module-1", "Practice Test #1", electricity, "practice-1"),
   choice("electricity-easy", "Electricity", "module-1", "Review Practice · Easy", electricityEasyQuestions, "practice-2"),
   typed("electricity-word", "Electricity", "One-Word Test #1", electricityRecallQuestions, 1),

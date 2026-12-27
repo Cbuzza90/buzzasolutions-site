@@ -40,10 +40,10 @@ test("Math Test 2 uses confirmed November 19, then advances to the next test win
 });
 
 test("test dates stay visible on the test day and expire the following day", () => {
-  assert.equal(visibleTests(activeSchedule, "2026-10-14").length, 20);
-  assert.deepEqual(visibleTests(activeSchedule, "2026-10-15").map(test => test.course), ["Systems", "Electricity", "Safety", "Structures", "Engines", "Aerodynamics", "Technical Publications", "Safety", "Systems", "Math", "Electricity", "Structures", "Engines", "Safety", "Technical Publications", "Aerodynamics", "Systems", "Math", "Engines"]);
-  assert.deepEqual(visibleTests(activeSchedule, "2026-10-17").map(test => test.course), ["Electricity", "Safety", "Structures", "Engines", "Aerodynamics", "Technical Publications", "Safety", "Systems", "Math", "Electricity", "Structures", "Engines", "Safety", "Technical Publications", "Aerodynamics", "Systems", "Math", "Engines"]);
-  assert.equal(visibleTests(activeSchedule, "2026-12-19")[0].date, "2027-01-18");
+  assert.equal(visibleTests(activeSchedule, "2026-10-14").length, 21);
+  assert.deepEqual(visibleTests(activeSchedule, "2026-10-15").map(test => test.course), ["Systems", "Electricity", "Safety", "Structures", "Engines", "Aerodynamics", "Technical Publications", "Safety", "Systems", "Math", "Electricity", "Structures", "Engines", "Safety", "Technical Publications", "Aerodynamics", "Systems", "Math", "Aerodynamics", "Engines"]);
+  assert.deepEqual(visibleTests(activeSchedule, "2026-10-17").map(test => test.course), ["Electricity", "Safety", "Structures", "Engines", "Aerodynamics", "Technical Publications", "Safety", "Systems", "Math", "Electricity", "Structures", "Engines", "Safety", "Technical Publications", "Aerodynamics", "Systems", "Math", "Aerodynamics", "Engines"]);
+  assert.equal(visibleTests(activeSchedule, "2026-12-19")[0].date, "2027-01-15");
   assert.equal(visibleTests(activeSchedule, "2027-01-19").length, 0);
 });
 
@@ -111,7 +111,7 @@ test("completed Safety test stops warnings while Module 1 is marked done", () =>
   assert.equal(isModuleCompleted("safety", "module-1"), true);
   assert.equal(isModuleCompleted("systems", "module-1"), true);
   assert.equal(nextCourseTest("safety", upcomingTests, "2026-10-14").date, "2026-10-21");
-  assert.deepEqual(visibleTests(upcomingTests, "2026-10-14").map(test => test.course), ["Electricity", "Safety", "Structures", "Engines", "Aerodynamics", "Technical Publications", "Safety", "Systems", "Math", "Electricity", "Structures", "Engines", "Safety", "Technical Publications", "Aerodynamics", "Systems", "Math", "Engines"]);
+  assert.deepEqual(visibleTests(upcomingTests, "2026-10-14").map(test => test.course), ["Electricity", "Safety", "Structures", "Engines", "Aerodynamics", "Technical Publications", "Safety", "Systems", "Math", "Electricity", "Structures", "Engines", "Safety", "Technical Publications", "Aerodynamics", "Systems", "Math", "Aerodynamics", "Engines"]);
 });
 
 test("completed Systems Module 1 stays complete alongside the next Systems test", () => {
@@ -148,7 +148,7 @@ test("current testing material follows the confirmed schedule and its Toronto ex
     assert.equal(current.moduleSlug, moduleSlug);
     assert.equal(current.date, date);
     assert.equal(currentTestingMaterial(course, new Date(end.getTime() - 1)).moduleSlug, moduleSlug);
-    assert.equal(currentTestingMaterial(course, end), null);
+    assert.equal(currentTestingMaterial(course, end)?.moduleSlug ?? null, course === "aerodynamics" ? "module-4" : null);
   }
   assert.equal(currentTestingMaterial("publications", "2026-11-05").moduleSlug, "module-2");
   assert.equal(currentTestingMaterial("aerodynamics", "2026-11-05"), null);
@@ -225,4 +225,15 @@ test("class rooms match the test weekday, with both Monday rooms and online sess
   assert.deepEqual(testClassSessions({ courseSlug: "structures", date: "2026-10-27" }).map(slot => slot.room), ["116", "306"]);
   assert.match(formatClassSession(testClassSessions({ courseSlug: "structures", date: "2026-10-24" })[0]), /Online$/);
   assert.deepEqual(testClassSessions({ courseSlug: "safety", date: "2026-10-20" }), []);
+});
+
+test("January 15 Aerodynamics test links to Module 4 and expires at Toronto midnight", () => {
+  const scheduled = nextCourseTest("aerodynamics", upcomingTests, "2026-12-26");
+  assert.equal(scheduled.date, "2027-01-15");
+  assert.equal(scheduled.days, 20);
+  assert.equal(scheduled.moduleSlug, "module-4");
+  assert.equal(formatScheduledTestDate(scheduled, true), "Fri, Jan 15");
+  assert.equal(testClassEndTime(scheduled), null);
+  assert.equal(currentTestingMaterial("aerodynamics", "2027-01-15").moduleSlug, "module-4");
+  assert.equal(nextCourseTest("aerodynamics", upcomingTests, "2027-01-16"), null);
 });
