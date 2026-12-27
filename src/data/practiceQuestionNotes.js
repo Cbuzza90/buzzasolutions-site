@@ -21,6 +21,7 @@ import { aerodynamicsReviewQuestions } from "./aerodynamicsReviewPractice.js";
 import { aerodynamicsModule3Families } from "./aerodynamicsModule3.js";
 import { aerodynamicsModule3Path } from "./aerodynamicsModule3Notes.js";
 import { aero4Path, aero4QuizBank, aero4Choice, aero4Typed } from "./aerodynamicsModule4.js";
+import { enginesTest4Path, engines4Review, engines4Medium, engines4Hard, engines4ReviewTitle, engines4MediumTitle, engines4HardTitle } from "./enginesTest4.js";
 import { systemsHydraulicsQuestions } from "./systemsHydraulics.js";
 import { systemsMixedQuestions } from "./systemsMixedTest.js";
 import { systemsModule2Easy, systemsModule2Medium, systemsModule2Hard } from "./systemsModule2.js";
@@ -38,6 +39,7 @@ import { torquePracticeQuestions } from "./chartTorquePractice.js";
 // The references use the same verified answer banks as the practice tests.
 // New questions in these banks automatically become searchable study material.
 export const practiceBanksByModule = {
+  [enginesTest4Path]: [engines4Review, engines4Medium, engines4Hard],
   [aero4Path]: [aero4QuizBank, aero4Choice, aero4Typed],
   "/study/math/module-2": [mathTest2Questions, mathTest2ExtendedQuestions, mathTest2GroupedQuestions],
   "/study/electricity/module-2": [electricityModule2Easy, electricityModule2Choice, electricityModule2Recall, electricityBoldQuestions],
@@ -58,6 +60,7 @@ export const practiceBanksByModule = {
 };
 
 const namedModuleFamilies = {
+  [enginesTest4Path]: [{title:engines4ReviewTitle,questions:engines4Review},{title:engines4MediumTitle,questions:engines4Medium},{title:engines4HardTitle,questions:engines4Hard}],
   [aero4Path]: [{title:"Original practice quiz",questions:aero4QuizBank},{title:"Multiple choice — Medium",questions:aero4Choice},{title:"Typed recall — Hard",questions:aero4Typed}],
   [aerodynamicsModule3Path]: aerodynamicsModule3Families,
   [systemsModule3Path]: systemsModule3Families,

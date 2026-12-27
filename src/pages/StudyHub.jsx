@@ -21,7 +21,7 @@ import { loadDashboard } from "../data/studyDashboard.js";
 import StructuresHardwareQuiz from "./StructuresHardwareQuiz";
 import { AerodynamicsTestList, AerodynamicsPartPractice, AerodynamicsReviewPractice, AerodynamicsChoicePractice, AerodynamicsWordPractice } from "./AerodynamicsPractice";
 import { Aero4List, Aero4Original, Aero4Choice, Aero4Typed } from "./AerodynamicsModule4Practice";
-import { EnginesTest3List, EnginesTest3Practice, EnginesTestList, EnginesReviewPractice, EnginesAllNotesPractice } from "./EnginesPractice";
+import { EnginesTest4List, EnginesTest4Practice, EnginesTest3List, EnginesTest3Practice, EnginesTestList, EnginesReviewPractice, EnginesAllNotesPractice } from "./EnginesPractice";
 import { StructuresTestList } from "./StructuresTorquePractice";
 import CourseStudyNotes from "./CourseStudyNotes";
 import MathTest2Practice, { MathTest2List } from "./MathTest2Practice";
@@ -80,6 +80,7 @@ const courseModules = {
     { slug: "module-3", title: "Module 3", description: "Fault reporting, wiring schematics & manual lookup" },
   ],
   engines: [
+    { slug: "module-4", title: "Test 4", description: "Bearings & seals, loads, removal, installation and inspection" },
     { slug: "module-3", title: "Test 3", description: "Operating cycles, ignition, induction & engine performance" },
     { slug: "module-2", title: "Test 2", description: "Reciprocating-engine oil & lubrication" },
   ],
@@ -165,6 +166,10 @@ export default function StudyHub() {
         <Route path="/study/publications/module-3" element={<TechPubModule3TestList />} />
         <Route path="/study/publications/module-3/notes" element={<CourseStudyNotes />} />
         <Route path="/study/publications/module-3/:testSlug" element={<TechPubModule3Practice />} />
+        <Route path="/study/engines/module-4" element={<EnginesTest4List />} />
+        <Route path="/study/engines/module-4/practice-1" element={<EnginesTest4Practice />} />
+        <Route path="/study/engines/module-4/practice-2" element={<EnginesTest4Practice medium />} />
+        <Route path="/study/engines/module-4/one-word-1" element={<EnginesTest4Practice typed />} />
         <Route path="/study/engines/module-3" element={<EnginesTest3List />} />
         <Route path="/study/engines/module-3/practice-1" element={<EnginesTest3Practice />} />
         <Route path="/study/engines/module-3/practice-2" element={<EnginesTest3Practice easy />} />

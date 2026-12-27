@@ -20,6 +20,7 @@ import { aerodynamicsNoteSections, aerodynamicsDiagrams } from "./aerodynamicsMo
 import { aerodynamicsModule3Diagrams, aerodynamicsModule3NoteSections, aerodynamicsModule3Path } from "./aerodynamicsModule3Notes.js";
 import { practiceQuestionNotes } from "./practiceQuestionNotes.js";
 import { aero4Path, aero4Notes } from "./aerodynamicsModule4.js";
+import { enginesTest4Path, engines4Notes } from "./enginesTest4.js";
 import { safetyNoteSections } from "./safetyStudyNotes.js";
 import { humanFactorsHealthNoteSections, humanFactorsHealthSources } from "./humanFactorsHealth.js";
 import { electricityNoteSections } from "./electricityStudyNotes.js";
@@ -40,6 +41,13 @@ export const studyNotesByModule = {
     defaultOpenId: "aero4-terminology",
     intro: "Weight and balance terminology, formulas, levers, documentation and weighing procedures.",
     basis: "Course basis: supplied Fall 2025 Module 4 review; presentations 39–43; and 32 practice quiz questions and screenshots. Unshown dropdown choices were reconstructed from these materials. The distinction between an amendment and addendum is retained. These are study materials, not a substitute for approved aircraft data.",
+  },
+  [enginesTest4Path]: {
+    course: "Engines",
+    sections: engines4Notes,
+    defaultOpenId: "engine4-overview",
+    intro: "Test 4: bearings, load directions, gaskets and seals, removal and installation, cleaning, inspection and defects.",
+    basis: "Course basis: AMEM 10057 Test 4 Review (R, 47 slides), 11 Bearings B10.01 (B, 34 slides), and 12 Bearings B10.02-.03 (S, 51 slides). Slide numbers appear in the question explanations. No separate practice quiz was supplied; review questions are adapted from the slides. These are study notes, not approved aircraft maintenance instructions.",
   },
   [techPubModule3Path]: {
     course: "Technical Publications",
