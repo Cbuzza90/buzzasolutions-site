@@ -19,6 +19,7 @@ import { enginesNoteSections } from "./enginesTest2.js";
 import { aerodynamicsNoteSections, aerodynamicsDiagrams } from "./aerodynamicsModule2.js";
 import { aerodynamicsModule3Diagrams, aerodynamicsModule3NoteSections, aerodynamicsModule3Path } from "./aerodynamicsModule3Notes.js";
 import { practiceQuestionNotes } from "./practiceQuestionNotes.js";
+import { aero4Path, aero4Notes } from "./aerodynamicsModule4.js";
 import { safetyNoteSections } from "./safetyStudyNotes.js";
 import { humanFactorsHealthNoteSections, humanFactorsHealthSources } from "./humanFactorsHealth.js";
 import { electricityNoteSections } from "./electricityStudyNotes.js";
@@ -33,6 +34,13 @@ import { systemsDiagrams } from "./systemsMixedTest.js";
 // Register notes for the exact module. A new module must not silently inherit
 // unrelated notes just because it belongs to the same course.
 export const studyNotesByModule = {
+  [aero4Path]: {
+    course: "Aerodynamics",
+    sections: aero4Notes,
+    defaultOpenId: "aero4-terminology",
+    intro: "Weight and balance terminology, formulas, levers, documentation and weighing procedures.",
+    basis: "Course basis: supplied Fall 2025 Module 4 review; presentations 39–43; and 32 practice quiz questions and screenshots. Unshown dropdown choices were reconstructed from these materials. The distinction between an amendment and addendum is retained. These are study materials, not a substitute for approved aircraft data.",
+  },
   [techPubModule3Path]: {
     course: "Technical Publications",
     sections: techPubModule3NoteSections,
