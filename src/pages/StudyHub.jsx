@@ -20,6 +20,7 @@ import { CourseActivity } from "./StudentDashboard";
 import { loadDashboard } from "../data/studyDashboard.js";
 import StructuresHardwareQuiz from "./StructuresHardwareQuiz";
 import { AerodynamicsTestList, AerodynamicsPartPractice, AerodynamicsReviewPractice, AerodynamicsChoicePractice, AerodynamicsWordPractice } from "./AerodynamicsPractice";
+import { Aero4List, Aero4Original, Aero4Choice, Aero4Typed } from "./AerodynamicsModule4Practice";
 import { EnginesTest3List, EnginesTest3Practice, EnginesTestList, EnginesReviewPractice, EnginesAllNotesPractice } from "./EnginesPractice";
 import { StructuresTestList } from "./StructuresTorquePractice";
 import CourseStudyNotes from "./CourseStudyNotes";
@@ -83,6 +84,7 @@ const courseModules = {
     { slug: "module-2", title: "Test 2", description: "Reciprocating-engine oil & lubrication" },
   ],
   aerodynamics: [
+    { slug: "module-4", title: "Module 4", description: "Weight & balance, centre of gravity, weighing and reports" },
     { slug: "module-3", title: "Module 3", description: "Helicopter controls, rotor systems & rotary-wing aerodynamics" },
     { slug: "module-2", title: "Module 2", description: "Controls, stability, high-speed flight & aircraft structure" },
   ],
@@ -183,6 +185,10 @@ export default function StudyHub() {
         <Route path="/study/aerodynamics/module-3/practice-2" element={<AerodynamicsChoicePractice moduleNumber={3} />} />
         <Route path="/study/aerodynamics/module-3/one-word-1/:partSlug" element={<AerodynamicsPartPractice key="aero-module-3-word" moduleNumber={3} familyId="word" />} />
         <Route path="/study/aerodynamics/module-3/one-word-1" element={<AerodynamicsWordPractice moduleNumber={3} />} />
+        <Route path="/study/aerodynamics/module-4" element={<Aero4List />} />
+        <Route path="/study/aerodynamics/module-4/practice-1" element={<Aero4Original />} />
+        <Route path="/study/aerodynamics/module-4/practice-2" element={<Aero4Choice />} />
+        <Route path="/study/aerodynamics/module-4/one-word-1" element={<Aero4Typed />} />
         <Route path="/study" element={<Navigate to="/" replace />} />
         <Route path="/study/review/*" element={<Navigate to="/" replace />} />
         <Route path="/study/saved" element={<Navigate to="/" replace />} />
