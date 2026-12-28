@@ -4,6 +4,7 @@ import { ataCodeQuestions, ataProgressKey } from "./ataCodePractice.js";
 import { mathTest2 } from "./mathTest2.js";
 import { mathTest2Extended } from "./mathTest2Extended.js";
 import { mathTest2Grouped } from "./mathTest2Grouped.js";
+import { safety3Review, safety3Medium, safety3Hard, safety3ReviewTitle, safety3MediumTitle, safety3HardTitle } from "./safetyTest3.js";
 import { safetyModule2Parts } from "./safetyModule2.js";
 import { safetyEasyReviewParts } from "./safetyEasyReview.js";
 import { safetyTest2Review } from "./safetyTest2Review.js";
@@ -43,6 +44,9 @@ export const dashboardTests = [
   mathTest2Grouped,
   ...systemsModule2Parts,
   ...systemsModule3Parts,
+  choice("safety-test-3-review", "Safety", "module-3", safety3ReviewTitle, safety3Review, "practice-1"),
+  choice("safety-test-3-medium", "Safety", "module-3", safety3MediumTitle, safety3Medium, "practice-2"),
+  {...choice("safety-test-3-hard", "Safety", "module-3", safety3HardTitle, safety3Hard, "one-word-1"),kind:"typed"},
   safetyTest2Review,
   ...safetyEasyReviewParts,...safetyModule2Parts,
   { ...choice("publications-worksheet", "Publications", "module-2", "Test 2 Worksheet Practice", techPubWorksheetQuestions, "practice-1"), course:"Technical Publications" },

@@ -21,6 +21,7 @@ import { aerodynamicsModule3Diagrams, aerodynamicsModule3NoteSections, aerodynam
 import { practiceQuestionNotes } from "./practiceQuestionNotes.js";
 import { aero4Path, aero4Notes } from "./aerodynamicsModule4.js";
 import { enginesTest4Path, engines4Notes } from "./enginesTest4.js";
+import { safetyTest3Path, safety3Notes } from "./safetyTest3.js";
 import { safetyNoteSections } from "./safetyStudyNotes.js";
 import { humanFactorsHealthNoteSections, humanFactorsHealthSources } from "./humanFactorsHealth.js";
 import { electricityNoteSections } from "./electricityStudyNotes.js";
@@ -35,6 +36,7 @@ import { systemsDiagrams } from "./systemsMixedTest.js";
 // Register notes for the exact module. A new module must not silently inherit
 // unrelated notes just because it belongs to the same course.
 export const studyNotesByModule = {
+  [safetyTest3Path]: { course: "Safety", sections: safety3Notes, defaultOpenId: "safety3-overview", intro: "SAFE 10094 Test 3: toxic substances, aircraft run-up, radiation, aircraft jacking, investigation, lifting and dangerous goods.", basis: "Course basis: SAFE 10094 Test 3 Review, seven lecture decks and three-page T3 worksheet. Review questions are adapted; no separate practice quiz was provided. See source checks for ambiguities." },
   [aero4Path]: {
     course: "Aerodynamics",
     sections: aero4Notes,
