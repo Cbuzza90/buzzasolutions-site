@@ -35,6 +35,7 @@ export const upcomingTests = [
   { course: "Aerodynamics", courseSlug: "aerodynamics", moduleSlug: "module-3", date: "2026-12-04", title: "Aerodynamics Test", label: "Aerodynamics Test: Friday December 4th", tone: "notice" },
   { course: "Systems", courseSlug: "systems", moduleSlug: "module-3", date: "2026-12-04", title: "Systems Test", label: "Systems Test: Friday December 4th", tone: "notice" },
   { course: "Math", courseSlug: "math", date: "2026-12-14", endDate: "2026-12-18", title: "Math Test #3", label: "Math Test #3: December 14–18", tone: "notice" },
+  { course: "Safety", courseSlug: "safety", moduleSlug: "module-3", date: "2027-01-13", title: "Safety Test #3", label: "Safety Test #3: Wednesday January 13th", tone: "notice" },
   { course: "Aerodynamics", courseSlug: "aerodynamics", moduleSlug: "module-4", date: "2027-01-15", title: "Aerodynamics Test", label: "Aerodynamics Test: Friday January 15th", tone: "notice" },
   { course: "Engines", courseSlug: "engines", moduleSlug: "module-4", date: "2027-01-18", title: "Engines Test #4", label: "Engines Test #4: Monday January 18th", tone: "notice" },
 ];
