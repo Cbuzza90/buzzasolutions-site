@@ -1,6 +1,7 @@
 import { structuresSizingGuide } from "../data/structuresSizingGuide.js";
 import TechPubPractice, { TechPubTestList, TechPubWorksheetPractice, TechPubMediumPractice, TechPubModule3TestList, TechPubModule3Practice } from "./TechPubPractice";
 import AtaStudySheet from "./AtaStudySheet";
+import { SafetyTest3List, SafetyTest3Practice } from "./SafetyTest3Practice";
 import SafetyModule2Practice, { SafetyModule2TestList } from "./SafetyModule2Practice";
 import { studyPracticeNavigation } from "./studyPracticeNavigation.js";
 import { useStudyClock } from "./useStudyClock.js";
@@ -91,6 +92,7 @@ const courseModules = {
   ],
   electricity: [{ slug: "module-2", title: "Module 2", description: "Batteries · Electromagnetic induction · DC generators & controls" }, { slug: "module-1", title: "Module 1", description: "Electrical fundamentals · Circuits & meters" }],
   safety: [
+    { slug: "module-3", title: "Test 3", description: "Toxic substances · Run-up · Radiation · Jacking · Investigation · Heights · Dangerous goods" },
     { slug: "module-2", title: "Module 2", description: "WHMIS · Confined spaces · Flight line · Towing · Lockout/tagout" },
     { slug: "module-1", title: "Module 1", description: "Original mixed Safety practice" },
     { slug: "human-factors", title: "Human Factors Quiz", description: "PEAR, Dirty Dozen, sleep, fatigue & crew responsibilities" },
@@ -211,6 +213,10 @@ export default function StudyHub() {
         <Route path="/study/safety/module-1/practice-2" element={<SafetyPractice key="practice-2" testNumber={2} />} />
         <Route path="/study/safety/module-1/practice-4" element={<Navigate to="/study/safety/human-factors/practice-1" replace />} />
         <Route path="/study/safety/human-factors" element={<HumanFactorsTestList />} />
+        <Route path="/study/safety/module-3" element={<SafetyTest3List />} />
+        <Route path="/study/safety/module-3/practice-1" element={<SafetyTest3Practice />} />
+        <Route path="/study/safety/module-3/practice-2" element={<SafetyTest3Practice medium />} />
+        <Route path="/study/safety/module-3/one-word-1" element={<SafetyTest3Practice typed />} />
         <Route path="/study/safety/module-2" element={<SafetyModule2TestList />} />
         <Route path="/study/safety/module-2/notes" element={<CourseStudyNotes basePath="/study/safety/module-2" />} />
         <Route path="/study/safety/module-2/:testSlug" element={<SafetyModule2Practice />} />
